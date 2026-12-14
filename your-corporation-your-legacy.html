@@ -3732,6 +3732,14 @@ body.paper.lightMode .puz:not(:has(.puzDone.on)) .pzIn .ico,
 body.paper.lightMode .puz:not(:has(.puzDone.on)) .pzIn .ico *{color:#FFFFFF !important;stroke:#FFFFFF}
 .wcStampA{bottom:-6px !important;left:34px !important}
 .wcStampB{bottom:-6px !important}
+/* light mode, solved state: red pieces (1,3,5) keep white writing */
+body.paper.lightMode .puz:has(.puzDone.on) .piece:nth-child(odd) .pzIn,
+body.paper.lightMode .puz:has(.puzDone.on) .piece:nth-child(odd) .pzIn h4,
+body.paper.lightMode .puz:has(.puzDone.on) .piece:nth-child(odd) .pzIn p,
+body.paper.lightMode .puz:has(.puzDone.on) .piece:nth-child(odd) .pzIn p b,
+body.paper.lightMode .puz:has(.puzDone.on) .piece:nth-child(odd) .pzN{color:#FFFFFF !important;text-shadow:0 1px 3px rgba(60,0,6,.55)}
+body.paper.lightMode .puz:has(.puzDone.on) .piece:nth-child(odd) .pzIn .ico,
+body.paper.lightMode .puz:has(.puzDone.on) .piece:nth-child(odd) .pzIn .ico *{color:#FFFFFF !important;stroke:#FFFFFF}
 
 body.paper .tkNew .tkQ.pp{padding:12px 12px 10px}
 
