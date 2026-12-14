@@ -3379,11 +3379,11 @@ svg.twiceArc{display:block;width:100%;height:84px;overflow:visible;margin:6px 0 
 .pzIn p b{color:var(--pk)}
 .dUse{margin-top:auto;font:800 14px 'Inter',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#4A3006;padding:5px 12px;border-radius:999px;
   background:radial-gradient(circle at 35% 30%,#FFF1BF,#E9C46A 60%,#C9971E);box-shadow:0 0 14px rgba(255,210,90,.7)}
-.puz:has(.puzDone.on) .piece path{fill:#F3D27A;stroke:#9A6B12}
-.puz:has(.puzDone.on) .puzBoard{animation:puzGlow 2.4s ease-in-out .3s infinite}
+.puz.solved .piece path{fill:#F3D27A;stroke:#9A6B12}
+.puz.solved .puzBoard{animation:puzGlow 2.4s ease-in-out .3s infinite}
 @keyframes puzGlow{0%,100%{filter:drop-shadow(0 0 10px rgba(255,214,110,.5))}50%{filter:drop-shadow(0 0 34px rgba(255,214,110,.95))}}
-.puz:has(.puzDone.on) .pzIn,.puz:has(.puzDone.on) .pzIn h4,.puz:has(.puzDone.on) .pzIn p,.puz:has(.puzDone.on) .pzIn p b{color:#2B1D12}
-.puz:has(.puzDone.on) .pzIn .ico,.puz:has(.puzDone.on) .pzN{color:#7A520C}
+.puz.solved .pzIn,.puz.solved .pzIn h4,.puz.solved .pzIn p,.puz.solved .pzIn p b{color:#2B1D12}
+.puz.solved .pzIn .ico,.puz.solved .pzN{color:#7A520C}
 .puzDone{position:absolute;left:50%;bottom:-62px;transform:translate(-50%,0);z-index:6;pointer-events:none}
 .puzDone.frag{transform:translate(-50%,0) scale(2.4);opacity:0}
 .puzDone.frag.on{transform:translate(-50%,0);opacity:1;transition:transform .55s cubic-bezier(.2,1.6,.4,1),opacity .3s}
@@ -3693,24 +3693,24 @@ body.paper.lightMode .hubLines path.hf{stroke:#C99A2E}
 @keyframes coinFly{0%{opacity:0;offset-distance:0%;transform:scale(.6)}10%{opacity:1;transform:scale(1)}85%{opacity:1;offset-distance:100%;transform:scale(1)}100%{opacity:0;offset-distance:100%;transform:scale(.4)}}
 @keyframes bucketGulp{0%,100%{transform:none}40%{transform:scale(1.05)}70%{transform:scale(.98)}}
 /* slide 9 per-point flow */
-.hub:has(.hn1.on) .hubLines .hl.l1{opacity:.85}
-.hub:has(.hn1.on) .hubLines .hf.l1{animation:hfDraw 1.3s ease-out .35s both}
-.hub:has(.hn1.on) .hubCoin.c1{animation:coinFly 1.5s cubic-bezier(.4,0,.6,1) .45s both}
-.hub:has(.hn2.on) .hubLines .hl.l2{opacity:.85}
-.hub:has(.hn2.on) .hubLines .hf.l2{animation:hfDraw 1.3s ease-out .35s both}
-.hub:has(.hn2.on) .hubCoin.c2{animation:coinFly 1.5s cubic-bezier(.4,0,.6,1) .45s both}
-.hub:has(.hn3.on) .hubLines .hl.l3{opacity:.85}
-.hub:has(.hn3.on) .hubLines .hf.l3{animation:hfDraw 1.3s ease-out .35s both}
-.hub:has(.hn3.on) .hubCoin.c3{animation:coinFly 1.5s cubic-bezier(.4,0,.6,1) .45s both}
-.hub:has(.hn4.on) .hubLines .hl.l4{opacity:.85}
-.hub:has(.hn4.on) .hubLines .hf.l4{animation:hfDraw 1.3s ease-out .35s both}
-.hub:has(.hn4.on) .hubCoin.c4{animation:coinFly 1.5s cubic-bezier(.4,0,.6,1) .45s both}
-.hub:has(.hn5.on) .hubLines .hl.l5{opacity:.85}
-.hub:has(.hn5.on) .hubLines .hf.l5{animation:hfDraw 1.3s ease-out .35s both}
-.hub:has(.hn5.on) .hubCoin.c5{animation:coinFly 1.5s cubic-bezier(.4,0,.6,1) .45s both}
-.hub:has(.hn6.on) .hubLines .hl.l6{opacity:.85}
-.hub:has(.hn6.on) .hubLines .hf.l6{animation:hfDraw 1.3s ease-out .35s both}
-.hub:has(.hn6.on) .hubCoin.c6{animation:coinFly 1.5s cubic-bezier(.4,0,.6,1) .45s both}
+.hub.on1 .hubLines .hl.l1{opacity:.85}
+.hub.on1 .hubLines .hf.l1{animation:hfDraw 1.3s ease-out .35s both}
+.hub.on1 .hubCoin.c1{animation:coinFly 1.5s cubic-bezier(.4,0,.6,1) .45s both}
+.hub.on2 .hubLines .hl.l2{opacity:.85}
+.hub.on2 .hubLines .hf.l2{animation:hfDraw 1.3s ease-out .35s both}
+.hub.on2 .hubCoin.c2{animation:coinFly 1.5s cubic-bezier(.4,0,.6,1) .45s both}
+.hub.on3 .hubLines .hl.l3{opacity:.85}
+.hub.on3 .hubLines .hf.l3{animation:hfDraw 1.3s ease-out .35s both}
+.hub.on3 .hubCoin.c3{animation:coinFly 1.5s cubic-bezier(.4,0,.6,1) .45s both}
+.hub.on4 .hubLines .hl.l4{opacity:.85}
+.hub.on4 .hubLines .hf.l4{animation:hfDraw 1.3s ease-out .35s both}
+.hub.on4 .hubCoin.c4{animation:coinFly 1.5s cubic-bezier(.4,0,.6,1) .45s both}
+.hub.on5 .hubLines .hl.l5{opacity:.85}
+.hub.on5 .hubLines .hf.l5{animation:hfDraw 1.3s ease-out .35s both}
+.hub.on5 .hubCoin.c5{animation:coinFly 1.5s cubic-bezier(.4,0,.6,1) .45s both}
+.hub.on6 .hubLines .hl.l6{opacity:.85}
+.hub.on6 .hubLines .hf.l6{animation:hfDraw 1.3s ease-out .35s both}
+.hub.on6 .hubCoin.c6{animation:coinFly 1.5s cubic-bezier(.4,0,.6,1) .45s both}
 .hubBucket{transform-origin:50% 80%}
 
 /* slide 22: loan question */
@@ -3723,23 +3723,15 @@ body.paper.lightMode .loanQ b{color:#B3261E;text-shadow:0 0 14px rgba(179,38,30,
 .dimHead.frag.on{transform:none;opacity:1;transition:transform .5s,opacity .4s}
 .hub svg.hubLines{height:440px !important;bottom:auto !important}
 .wcStampA,.wcStampB{bottom:-30px !important}
-/* slide 22 light: white writing on red puzzle pieces */
-body.paper.lightMode .puz:not(:has(.puzDone.on)) .pzIn,
-body.paper.lightMode .puz:not(:has(.puzDone.on)) .pzIn h4,
-body.paper.lightMode .puz:not(:has(.puzDone.on)) .pzIn p,
-body.paper.lightMode .puz:not(:has(.puzDone.on)) .pzIn p b{color:#FFFFFF !important;text-shadow:0 1px 3px rgba(60,0,6,.55)}
-body.paper.lightMode .puz:not(:has(.puzDone.on)) .pzIn .ico,
-body.paper.lightMode .puz:not(:has(.puzDone.on)) .pzIn .ico *{color:#FFFFFF !important;stroke:#FFFFFF}
 .wcStampA{bottom:-6px !important;left:34px !important}
 .wcStampB{bottom:-6px !important}
-/* light mode, solved state: red pieces (1,3,5) keep white writing */
-body.paper.lightMode .puz:has(.puzDone.on) .piece:nth-child(odd) .pzIn,
-body.paper.lightMode .puz:has(.puzDone.on) .piece:nth-child(odd) .pzIn h4,
-body.paper.lightMode .puz:has(.puzDone.on) .piece:nth-child(odd) .pzIn p,
-body.paper.lightMode .puz:has(.puzDone.on) .piece:nth-child(odd) .pzIn p b,
-body.paper.lightMode .puz:has(.puzDone.on) .piece:nth-child(odd) .pzN{color:#FFFFFF !important;text-shadow:0 1px 3px rgba(60,0,6,.55)}
-body.paper.lightMode .puz:has(.puzDone.on) .piece:nth-child(odd) .pzIn .ico,
-body.paper.lightMode .puz:has(.puzDone.on) .piece:nth-child(odd) .pzIn .ico *{color:#FFFFFF !important;stroke:#FFFFFF}
+
+/* slide 22 light mode: pieces stay red, writing always white (no :has needed) */
+body.paper.lightMode .puz .piece>svg path,body.paper.lightMode .puz.solved .piece>svg path{fill:#B5262F !important;stroke:rgba(60,0,6,.55) !important}
+body.paper.lightMode .puz .piece:nth-child(odd)>svg path,body.paper.lightMode .puz.solved .piece:nth-child(odd)>svg path{fill:#A11F28 !important}
+body.paper.lightMode .puz .pzIn,body.paper.lightMode .puz .pzIn h4,body.paper.lightMode .puz .pzIn p,body.paper.lightMode .puz .pzIn p b,body.paper.lightMode .puz .pzN{color:#FFFFFF !important;text-shadow:0 1px 3px rgba(60,0,6,.55)}
+body.paper.lightMode .puz .pzIn .ico,body.paper.lightMode .puz .pzIn .ico *{color:#FFFFFF !important}
+body.paper.lightMode .puz .pzIn .ico,body.paper.lightMode .puz .pzIn .ico *{stroke:#FFFFFF !important}
 
 body.paper .tkNew .tkQ.pp{padding:12px 12px 10px}
 
@@ -5329,6 +5321,10 @@ const _s=show;show=function(n){_s(n);const s=slides[i];s.querySelectorAll('.lnAm
     }); busy=false; }
   var d=document.getElementById('deck')||document.body;
   new MutationObserver(upd).observe(d,{subtree:true,attributes:true,attributeFilter:['class']});
+  const pz=()=>document.querySelectorAll('.puz').forEach(z=>{const d=z.querySelector('.puzDone');z.classList.toggle('solved',!!(d&&d.classList.contains('on')))});
+  new MutationObserver(pz).observe(d,{subtree:true,attributes:true,attributeFilter:['class']});pz();
+  const hb=()=>document.querySelectorAll('.hub').forEach(h=>{for(let n=1;n<=6;n++){const e=h.querySelector('.hn'+n);h.classList.toggle('on'+n,!!(e&&e.classList.contains('on')))}});
+  new MutationObserver(hb).observe(d,{subtree:true,attributes:true,attributeFilter:['class']});hb();
   upd();
 })();
 </script>
