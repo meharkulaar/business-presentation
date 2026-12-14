@@ -3663,6 +3663,67 @@ body.paper.lightMode .rpB{--p1:#1E6E45;--p2:#0F4329;--pk:#FFF4E2;--pkS:#D8F2E2}
 /* cover title: let gradient fill reach descenders (g, y) */
 body.aurora.paper h1.title{padding-bottom:.2em !important;margin-bottom:-.2em !important}
 
+/* ===== round 4 ===== */
+/* slide 4: beneficiary stamps sit inside the panel */
+.wcSheet{padding-bottom:52px}
+.wcStampA,.wcStampB{bottom:-40px;font-size:15px;white-space:nowrap}
+/* slide 6: preparation quote */
+.chQuote{font:italic 700 34px/1.2 'Playfair Display',Georgia,serif;color:var(--bgInk,#FFF4E2);text-align:center;margin:10px 0 0;
+  text-shadow:0 0 16px rgba(255,214,110,.45)}
+.chQuote b{color:#FFE08A;text-shadow:0 0 18px rgba(255,214,110,.8)}
+body.paper.lightMode .chQuote{color:#5A1A14;text-shadow:none}
+body.paper.lightMode .chQuote b{color:#B3261E;text-shadow:0 0 14px rgba(179,38,30,.25)}
+.chQuote.frag.on{animation:qPop .7s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes qPop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+/* slide 7: emerald TAX-FREE sticker, readable in both modes */
+.toolHero .heroStamp{color:#fff !important;background:linear-gradient(180deg,#25A866,#13804A) !important;border:3px solid #E8FFF1 !important;
+  opacity:1 !important;box-shadow:0 0 0 3px #0B5A33,0 6px 16px rgba(0,0,0,.35),0 0 22px rgba(60,220,140,.55);text-shadow:0 1px 2px rgba(0,0,0,.35);
+  font-size:26px !important;padding:5px 18px !important}
+/* slide 9: flowing points */
+.hubLines path.hl{opacity:0;transition:opacity .5s .5s}
+.hubLines path.hf{stroke-dasharray:1;stroke-dashoffset:1;stroke:#FFD86A;stroke-width:4;opacity:0;filter:drop-shadow(0 0 5px rgba(255,214,110,.9));stroke-linecap:round}
+body.paper.lightMode .hubLines path.hf{stroke:#C99A2E}
+.hubCoin{position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;z-index:5;opacity:0;offset-distance:0%;offset-rotate:0deg;pointer-events:none;
+  background:radial-gradient(circle at 35% 30%,#FFF1B0,#F2C230 45%,#B8860B 100%);box-shadow:0 0 0 2px #8A6410,0 0 14px rgba(255,214,110,.9)}
+.hubCoin::after{content:'$';position:absolute;inset:0;display:grid;place-items:center;font:900 17px/1 Inter,sans-serif;color:#8A6410}
+.hubNote.frag{transform:translateX(var(--fx,-60px));opacity:0}
+.hubNote.frag.on{transform:none;opacity:1;transition:transform .55s cubic-bezier(.2,1.4,.4,1),opacity .35s}
+.hn4,.hn5,.hn6{--fx:60px}
+@keyframes hfDraw{0%{opacity:1;stroke-dashoffset:1}60%{opacity:1;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}
+@keyframes coinFly{0%{opacity:0;offset-distance:0%;transform:scale(.6)}10%{opacity:1;transform:scale(1)}85%{opacity:1;offset-distance:100%;transform:scale(1)}100%{opacity:0;offset-distance:100%;transform:scale(.4)}}
+@keyframes bucketGulp{0%,100%{transform:none}40%{transform:scale(1.05)}70%{transform:scale(.98)}}
+/* slide 9 per-point flow */
+.hub:has(.hn1.on) .hubLines .hl.l1{opacity:.85}
+.hub:has(.hn1.on) .hubLines .hf.l1{animation:hfDraw 1.3s ease-out .35s both}
+.hub:has(.hn1.on) .hubCoin.c1{animation:coinFly 1.5s cubic-bezier(.4,0,.6,1) .45s both}
+.hub:has(.hn2.on) .hubLines .hl.l2{opacity:.85}
+.hub:has(.hn2.on) .hubLines .hf.l2{animation:hfDraw 1.3s ease-out .35s both}
+.hub:has(.hn2.on) .hubCoin.c2{animation:coinFly 1.5s cubic-bezier(.4,0,.6,1) .45s both}
+.hub:has(.hn3.on) .hubLines .hl.l3{opacity:.85}
+.hub:has(.hn3.on) .hubLines .hf.l3{animation:hfDraw 1.3s ease-out .35s both}
+.hub:has(.hn3.on) .hubCoin.c3{animation:coinFly 1.5s cubic-bezier(.4,0,.6,1) .45s both}
+.hub:has(.hn4.on) .hubLines .hl.l4{opacity:.85}
+.hub:has(.hn4.on) .hubLines .hf.l4{animation:hfDraw 1.3s ease-out .35s both}
+.hub:has(.hn4.on) .hubCoin.c4{animation:coinFly 1.5s cubic-bezier(.4,0,.6,1) .45s both}
+.hub:has(.hn5.on) .hubLines .hl.l5{opacity:.85}
+.hub:has(.hn5.on) .hubLines .hf.l5{animation:hfDraw 1.3s ease-out .35s both}
+.hub:has(.hn5.on) .hubCoin.c5{animation:coinFly 1.5s cubic-bezier(.4,0,.6,1) .45s both}
+.hub:has(.hn6.on) .hubLines .hl.l6{opacity:.85}
+.hub:has(.hn6.on) .hubLines .hf.l6{animation:hfDraw 1.3s ease-out .35s both}
+.hub:has(.hn6.on) .hubCoin.c6{animation:coinFly 1.5s cubic-bezier(.4,0,.6,1) .45s both}
+.hubBucket{transform-origin:50% 80%}
+
+/* slide 22: loan question */
+.loanQ{font:700 50px/1.15 'Caveat',cursive;color:var(--bgInk,#FFF4E2);text-align:center;margin:0 0 18px;animation:none}
+.loanQ b{display:block;font:800 52px/1.15 'Playfair Display',Georgia,serif;color:#FFE08A;text-shadow:0 0 18px rgba(255,214,110,.8),0 0 36px rgba(255,190,60,.45)}
+body.paper.lightMode .loanQ{color:#5A1A14}
+body.paper.lightMode .loanQ b{color:#B3261E;text-shadow:0 0 14px rgba(179,38,30,.25)}
+.dimOv.on .loanQ{animation:qPop .7s cubic-bezier(.2,1.5,.4,1) .3s both}
+.dimHead.frag{transform:translateY(20px);opacity:0}
+.dimHead.frag.on{transform:none;opacity:1;transition:transform .5s,opacity .4s}
+.hub svg.hubLines{height:440px !important;bottom:auto !important}
+.wcStampA,.wcStampB{bottom:-30px !important}
+
 body.paper .tkNew .tkQ.pp{padding:12px 12px 10px}
 
 </style>
@@ -3872,7 +3933,7 @@ body.paper .tkNew .tkQ.pp{padding:12px 12px 10px}
     <div class="pp tr tC chCard frag"><div class="bigN">3</div><svg width="76" height="76" viewBox="0 0 76 76" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 62 L28 42 L40 52 L66 22" stroke="var(--emerald)"/><path d="M52 22 H66 V36" stroke="var(--emerald)"/><path d="M8 70 H68" stroke="var(--gold)"/></svg><h3>Wealth Multiplication &amp; Estate Planning</h3><p><b>Multiply</b> it, then pass it on <b class="g">tax-free</b>.</p></div>
   </div>
   <p class="ppHandBg frag">Each one is a planning problem. <b>And each one is solvable.</b></p>
-  <p class="ppBgSm frag" style="margin-top:2px;">Owners A and B faced the same three challenges. One planned ahead; the other did not.</p>
+  <p class="chQuote frag">&ldquo;The difference was never the challenge. <b>It was the preparation.</b>&rdquo;</p>
   <div class="ppFoot">Illustrations are not guaranteed and dividends may change. Past performance does not guarantee future results. Review with a qualified advisor before acting. We do not offer tax or legal advice. Please consult with a tax and/or legal professional for further guidance on these matters.</div>
 </section>
 
@@ -3958,7 +4019,7 @@ body.paper .tkNew .tkQ.pp{padding:12px 12px 10px}
   <h2 class="head" style="margin-bottom:2px !important;">The Capital Dividend Account</h2>
   <p class="sub">The <b>secret weapon</b> for Canadian business owners.</p>
   <div class="hub">
-    <svg class="hubLines" viewBox="0 0 1240 440" aria-hidden="true"><path d="M392 70 C 450 70, 470 230, 500 230"/><path d="M392 210 C 450 210, 470 230, 500 230"/><path d="M392 350 C 450 350, 470 230, 500 230"/><path d="M848 70 C 790 70, 770 230, 740 230"/><path d="M848 210 C 790 210, 770 230, 740 230"/><path d="M848 350 C 790 350, 770 230, 740 230"/></svg>
+    <svg class="hubLines" viewBox="0 0 1240 440" aria-hidden="true"><path class="hl l1" d="M392 70 C 450 70, 470 230, 500 230"/><path class="hf l1" pathLength="1" d="M392 70 C 450 70, 470 230, 500 230"/><path class="hl l2" d="M392 210 C 450 210, 470 230, 500 230"/><path class="hf l2" pathLength="1" d="M392 210 C 450 210, 470 230, 500 230"/><path class="hl l3" d="M392 350 C 450 350, 470 230, 500 230"/><path class="hf l3" pathLength="1" d="M392 350 C 450 350, 470 230, 500 230"/><path class="hl l4" d="M848 70 C 790 70, 770 230, 740 230"/><path class="hf l4" pathLength="1" d="M848 70 C 790 70, 770 230, 740 230"/><path class="hl l5" d="M848 210 C 790 210, 770 230, 740 230"/><path class="hf l5" pathLength="1" d="M848 210 C 790 210, 770 230, 740 230"/><path class="hl l6" d="M848 350 C 790 350, 770 230, 740 230"/><path class="hf l6" pathLength="1" d="M848 350 C 790 350, 770 230, 740 230"/></svg>
     <div class="hubBucket"><svg class="pbGold" viewBox="-170 -320 340 380" width="300" height="335" style="overflow:visible" aria-hidden="true">
 <defs><clipPath id="bk11c"><path d="M-119,-219 A119,18 0 0 1 119,-219 L91.5,-1 A91.5,12 0 0 1 -91.5,-1 Z"/></clipPath>
 <linearGradient id="bk11f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7A0"/><stop offset="1" stop-color="#C88E12"/></linearGradient>
@@ -3985,7 +4046,8 @@ body.paper .tkNew .tkQ.pp{padding:12px 12px 10px}
 <text class="pbSub" x="0" y="-78" text-anchor="middle" style="fill:#5A3A06">GROWS TAX-FREE</text>
 <g transform="translate(-55,0)"><g class="pbCoin" style="animation-delay:0.00s"><circle r="17" fill="#F2CC5A" stroke="#A87A12" stroke-width="3"/><circle r="10" fill="none" stroke="#C99A2A" stroke-width="2"/><text y="6" text-anchor="middle" style="font:900 16px Georgia;fill:#8A6510">$</text></g></g><g transform="translate(35,0)"><g class="pbCoin" style="animation-delay:0.55s"><circle r="17" fill="#F2CC5A" stroke="#A87A12" stroke-width="3"/><circle r="10" fill="none" stroke="#C99A2A" stroke-width="2"/><text y="6" text-anchor="middle" style="font:900 16px Georgia;fill:#8A6510">$</text></g></g><g transform="translate(-10,0)"><g class="pbCoin" style="animation-delay:1.10s"><circle r="17" fill="#F2CC5A" stroke="#A87A12" stroke-width="3"/><circle r="10" fill="none" stroke="#C99A2A" stroke-width="2"/><text y="6" text-anchor="middle" style="font:900 16px Georgia;fill:#8A6510">$</text></g></g><g transform="translate(60,0)"><g class="pbCoin" style="animation-delay:1.65s"><circle r="17" fill="#F2CC5A" stroke="#A87A12" stroke-width="3"/><circle r="10" fill="none" stroke="#C99A2A" stroke-width="2"/><text y="6" text-anchor="middle" style="font:900 16px Georgia;fill:#8A6510">$</text></g></g></svg></div>
     <div class="taxFreePop"><span>TAX-FREE</span></div>
-    <div class="pp tC hubNote frag" style="left:0;top:20px;"><i>1</i><b>Notional account</b><span>A running tally the corporation keeps, not a bank account.</span></div><div class="pp tB hubNote frag" style="left:850px;top:20px;"><i>2</i><b>Tracks tax-free dollars</b><span>Records amounts the corporation received tax-free.</span></div><div class="pp tr hubNote frag" style="left:850px;top:160px;"><i>3</i><b>Paid as a capital dividend</b><span>Flows out as a special dividend.</span></div><div class="pp tB hubNote frag" style="left:850px;top:300px;"><i>4</i><b>Tax-free to you</b><span>Shareholders receive it with zero personal tax.</span></div><div class="pp tl hubNote frag" style="left:0;top:160px;"><i>5</i><b>Every private corporation</b><span>Available to any Canadian private corp.</span></div><div class="pp tC hubNote frag" style="left:0;top:300px;"><i>6</i><b>Must be grown intentionally</b><span>It only grows in size if you plan to fill it.</span></div>
+    <i class="hubCoin c1" style="offset-path:path('M392 70 C 450 70, 470 230, 500 230 Q 560 30 620 118')"></i><i class="hubCoin c2" style="offset-path:path('M392 210 C 450 210, 470 230, 500 230 Q 560 30 620 118')"></i><i class="hubCoin c3" style="offset-path:path('M392 350 C 450 350, 470 230, 500 230 Q 560 30 620 118')"></i><i class="hubCoin c4" style="offset-path:path('M848 70 C 790 70, 770 230, 740 230 Q 680 30 620 118')"></i><i class="hubCoin c5" style="offset-path:path('M848 210 C 790 210, 770 230, 740 230 Q 680 30 620 118')"></i><i class="hubCoin c6" style="offset-path:path('M848 350 C 790 350, 770 230, 740 230 Q 680 30 620 118')"></i>
+    <div class="pp tC hubNote hn1 frag" style="left:0;top:20px;"><i>1</i><b>Notional account</b><span>A running tally the corporation keeps, not a bank account.</span></div><div class="pp tl hubNote hn2 frag" style="left:0;top:160px;"><i>2</i><b>Tracks tax-free dollars</b><span>Records amounts the corporation received tax-free.</span></div><div class="pp tC hubNote hn3 frag" style="left:0;top:300px;"><i>3</i><b>Paid as a capital dividend</b><span>Flows out as a special dividend.</span></div><div class="pp tB hubNote hn4 frag" style="left:850px;top:20px;"><i>4</i><b>Tax-free to you</b><span>Shareholders receive it with zero personal tax.</span></div><div class="pp tr hubNote hn5 frag" style="left:850px;top:160px;"><i>5</i><b>Every private corporation</b><span>Available to any Canadian private corp.</span></div><div class="pp tB hubNote hn6 frag" style="left:850px;top:300px;"><i>6</i><b>Must be grown intentionally</b><span>It only grows in size if you plan to fill it.</span></div>
   </div>
   <p class="ppHandBg frag" style="margin-top:0;">Maximized, the CDA <b>increases your after-tax net worth.</b> Next: how do we fill it?</p>
   <div class="ppFoot">Illustrations are not guaranteed and dividends may change. Past performance does not guarantee future results. Review with a qualified advisor before acting. We do not offer tax or legal advice. Please consult with a tax and/or legal professional for further guidance on these matters.</div>
@@ -4432,7 +4494,8 @@ body.paper .tkNew .tkQ.pp{padding:12px 12px 10px}
   </div>
   <div class="dimOv frag">
     <div class="dimIn">
-      <h2 class="dimHead">There are <span>2 ways</span> to repay the loan</h2>
+      <p class="loanQ">You are probably wondering&hellip; <b>how do you pay this loan back?</b></p>
+      <h2 class="dimHead frag">There are <span>2 ways</span> to repay the loan</h2>
       <div class="repay2">
         <div class="pp tl rpA frag"><span class="numDot">1</span><h3>Pay it down yourself</h3><p>Repay part or all of the loan + interest during your lifetime. Interest is <b>tax deductible</b> when the loan grows the business.</p></div>
         <div class="pp tape tr tB rpB frag"><span class="numDot g">2</span><h3>Let the policy repay it</h3><p>At death, the <b>death benefit repays the loan + interest</b>. The rest flows to your family <b>tax-free through the CDA</b>.</p>
@@ -4571,7 +4634,7 @@ body.paper .tkNew .tkQ.pp{padding:12px 12px 10px}
 <section class="slide ppS ctaSlide">
   <div class="kicker">Your next step</div>
   <h2 class="head">Let&rsquo;s Put Your <span class="gold">Corporate Dollar</span> to Work</h2>
-  <div class="ppRow" style="gap:14px;align-items:stretch;margin-top:10px;"><div class="pp tl ctaStep frag"><span class="numDot">1</span><svg class="ico" viewBox="0 0 64 64" width="70" height="70" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="12" width="48" height="44" rx="6"/><path d="M8 24 H56 M20 6 V16 M44 6 V16"/><path d="M22 40 L29 47 L43 32"/></svg><h3>Book a review</h3><p>A one-on-one look at your corporation, your plan and your goals.</p></div><div class="ctaArr frag">&rarr;</div><div class="pp tB ctaStep frag"><span class="numDot">2</span><svg class="ico" viewBox="0 0 64 64" width="70" height="70" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="6" width="40" height="52" rx="4"/><path d="M18 46 V38 M27 46 V30 M36 46 V24 M45 46 V16"/><path d="M18 16 H32"/></svg><h3>Get your custom illustration</h3><p>Your numbers, your policy and your CDA, modelled for you.</p></div><div class="ctaArr frag">&rarr;</div><div class="pp tr tC ctaStep frag"><span class="numDot">3</span><svg class="ico" viewBox="0 0 64 64" width="70" height="70" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="26" cy="38" r="18"/><path d="M26 28 V48 M21 32 C21 29 31 29 31 33 C31 37 21 36 21 41 C21 45 31 45 31 42"/><path d="M44 26 L58 12 M50 12 H58 V20"/></svg><h3>Put your corporate dollar to work</h3><p>Start building tax-free wealth for your family.</p></div></div>
+  <div class="ppRow" style="gap:14px;align-items:stretch;margin-top:10px;"><div class="pp tl ctaStep frag"><span class="numDot">1</span><svg class="ico" viewBox="0 0 64 64" width="70" height="70" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="12" width="48" height="44" rx="6"/><path d="M8 24 H56 M20 6 V16 M44 6 V16"/><path d="M22 40 L29 47 L43 32"/></svg><h3>Book a review</h3><p>A one-on-one look at your corporation, your plan and your goals.</p></div><div class="ctaArr frag">&rarr;</div><div class="pp tB ctaStep frag"><span class="numDot">2</span><svg class="ico" viewBox="0 0 64 64" width="70" height="70" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="6" width="40" height="52" rx="4"/><path d="M18 46 V38 M27 46 V30 M36 46 V24 M45 46 V16"/><path d="M18 16 H32"/></svg><h3>Get your custom illustration &amp; see if you qualify</h3><p>Your numbers, your policy and your CDA, modelled for you.</p></div><div class="ctaArr frag">&rarr;</div><div class="pp tr tC ctaStep frag"><span class="numDot">3</span><svg class="ico" viewBox="0 0 64 64" width="70" height="70" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="26" cy="38" r="18"/><path d="M26 28 V48 M21 32 C21 29 31 29 31 33 C31 37 21 36 21 41 C21 45 31 45 31 42"/><path d="M44 26 L58 12 M50 12 H58 V20"/></svg><h3>Put your corporate dollar to work</h3><p>Start building tax-free wealth for your family.</p></div></div>
   <div class="ctaBtnWrap frag"><div class="ctaBtn"><svg class="ico" viewBox="0 0 64 64" width="40" height="40" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="12" width="48" height="44" rx="6"/><path d="M8 24 H56 M20 6 V16 M44 6 V16"/><path d="M22 40 L29 47 L43 32"/></svg><span>Book your one-on-one</span><i>&rarr;</i></div></div>
   <p class="ppHandBg frag" style="margin-top:14px;">Scan a QR code on the next slide, or talk to us today.</p>
   <div class="ppFoot">Illustrations are not guaranteed and dividends may change. Past performance does not guarantee future results. Review with a qualified advisor before acting. We do not offer tax or legal advice. Please consult with a tax and/or legal professional for further guidance on these matters.</div>
