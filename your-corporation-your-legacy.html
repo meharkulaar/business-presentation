@@ -3217,7 +3217,7 @@ svg.av{display:block;flex:0 0 auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.28)
 .toolCard h4{font-size:21px}
 .toolCard p{font-size:14.5px}
 .spot .frag.on{transition:opacity .5s,transform .6s,scale .5s,filter .5s}
-.spot .frag.on:not(.cur){opacity:.5;scale:.95;filter:saturate(.6) var(--ppShadow)}
+.spot:not(.spotAll) .frag.on:not(.cur){opacity:.5;scale:.95;filter:saturate(.6) var(--ppShadow)}
 .spot .frag.cur{scale:1.1;z-index:5;filter:drop-shadow(0 0 22px rgba(255,214,110,.75)) var(--ppShadow)}
 .spot .toolHeroWrap.cur{scale:1.04}
 .toolHeroWrap{position:relative;margin-top:30px;margin-left:220px}
@@ -3235,10 +3235,11 @@ svg.av{display:block;flex:0 0 auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.28)
 .toolHand{left:-232px;top:-4px;width:214px}
 
 /* ---------- buckets (svg) ---------- */
-.pbLbl{font:900 44px 'Playfair Display',Georgia,serif;fill:#6B4A08;paint-order:stroke;stroke:#FFF1C2;stroke-width:5px;letter-spacing:.02em}
-.pbSub{font:800 17px 'Inter',sans-serif;fill:#6B4A08;letter-spacing:.14em;paint-order:stroke;stroke:#FFF1C2;stroke-width:4px}
-.pbLbl.r{fill:#fff;stroke:#5E0F0B;font-size:42px}
-.pbSub.r{fill:#fff;stroke:#5E0F0B;font-size:14px}
+.pbLbl{font:900 38px 'Playfair Display',Georgia,serif;letter-spacing:.02em}
+.pbLbl.r{font-size:29px;letter-spacing:.04em}
+.pbSub{font:800 11.5px 'Inter',sans-serif;letter-spacing:.12em}
+.pbShine{animation:pbShine 3s ease-in-out infinite}
+@keyframes pbShine{0%,100%{opacity:.35;transform:translateX(-10px)}50%{opacity:.9;transform:translateX(24px)}}
 .pbWave{animation:pbWave 3.2s linear infinite}
 @keyframes pbWave{to{transform:translateX(130px)}}
 .pbHalo{animation:pbHalo 2.8s ease-in-out infinite;transform-origin:0 -110px;transform-box:view-box}
@@ -3247,7 +3248,7 @@ svg.av{display:block;flex:0 0 auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.28)
 @keyframes pbSpark{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(-40px)}}
 .pbCoin{opacity:0}
 .slide.active .pbCoin{animation:pbCoin 2.2s cubic-bezier(.45,.05,.8,1) infinite}
-@keyframes pbCoin{0%{opacity:0;transform:translateY(-250px) rotate(0)}10%{opacity:1}62%{opacity:1;transform:translateY(-150px) rotate(260deg)}72%{opacity:0;transform:translateY(-130px) rotate(300deg)}100%{opacity:0;transform:translateY(-130px)}}
+@keyframes pbCoin{0%{opacity:0;transform:translateY(-260px) rotate(0)}10%{opacity:1}60%{opacity:1;transform:translateY(-196px) rotate(260deg)}70%{opacity:0;transform:translateY(-180px) rotate(300deg)}100%{opacity:0;transform:translateY(-130px)}}
 svg.pbGold{filter:drop-shadow(0 0 18px rgba(255,205,80,.55))}
 .pbRise .pbFill{transform:translateY(120px)}
 .slide.active .pbRise .pbFill{animation:pbRise 5s cubic-bezier(.3,.6,.4,1) .6s forwards}
@@ -3257,7 +3258,7 @@ svg.pbGold{filter:drop-shadow(0 0 18px rgba(255,205,80,.55))}
 @keyframes pbStream{to{stroke-dashoffset:-34}}
 .pbDrop{opacity:0;animation:pbDrop 2.5s ease-in infinite}
 @keyframes pbDrop{0%{opacity:0;transform:translateY(0)}12%{opacity:1}100%{opacity:0;transform:translateY(80px)}}
-.pbPuddle{animation:pbPud 2s ease-in-out infinite;transform-origin:150px 64px;transform-box:view-box}
+.pbPuddle{animation:pbPud 2s ease-in-out infinite;transform-origin:150px 50px;transform-box:view-box}
 @keyframes pbPud{0%,100%{transform:scaleX(.9)}50%{transform:scaleX(1.08)}}
 
 .bk2Row{display:flex;align-items:flex-end;justify-content:center;gap:40px;margin-top:-4px}
@@ -3354,7 +3355,7 @@ body.paper.lightMode .useTile b{color:#FFF4E2}
 .irpStep.frag{transform:translateX(30px)}
 .irpStep.frag.on{transform:none}
 .spot .irpStep.cur{scale:1.06;background:rgba(255,240,210,.1);filter:drop-shadow(0 0 14px rgba(255,214,110,.5))}
-.spot .irpStep.frag.on:not(.cur){opacity:.62;scale:1;filter:none}
+.spot:not(.spotAll) .irpStep.frag.on:not(.cur){opacity:.62;scale:1;filter:none}
 body.paper.lightMode .irpStep .numDot{background:#9E1B26;color:#FFF4E2;border-color:#E9C46A}
 body.paper.lightMode .spot .irpStep.cur{background:rgba(158,27,38,.08)}
 
@@ -3489,6 +3490,28 @@ body.paper .xm-frame,body.paper.lightMode .xm-frame{border:0 !important;box-shad
 /* hand-lettered diagram labels (beat the legacy svg-text font rule) */
 body.aurora.paper svg.twiceArc text,body.aurora.paper svg.acArw text,body.aurora.paper .stage svg.arw text{font-family:'Caveat',cursive !important;font-weight:700}
 body.aurora.paper .pbLbl,body.aurora.paper .lnBig{font-family:'Playfair Display',Georgia,serif !important}
+body.aurora.paper .pbSub{font-family:'Inter',sans-serif !important}
+
+/* end of a spotlight slide: every point lit */
+.spot.spotAll .toolCard.frag.on{opacity:1;scale:1.02;filter:drop-shadow(0 0 16px rgba(255,214,110,.6)) var(--ppShadow)}
+.spot.spotAll .toolHeroWrap{scale:1.02}
+.spot.spotAll .irpStep.frag.on{opacity:1;scale:1;background:rgba(255,240,210,.1);filter:drop-shadow(0 0 10px rgba(255,214,110,.35))}
+body.paper.lightMode .spot.spotAll .irpStep.frag.on{background:rgba(158,27,38,.08);filter:none}
+.spot.spotAll .irpStep .numDot{background:var(--bgHand);color:#3A1206}
+body.paper.lightMode .spot.spotAll .irpStep .numDot{background:#9E1B26;color:#FFF4E2}
+/* no string of lights along the top */
+body.paper .xm-garland{display:none !important}
+
+/* bigger loonies */
+.ldSlide .lnRow{gap:10px;margin-top:0;align-items:center}
+.ldSlide .lnCol .pp{margin-top:-34px}
+.lnMid{width:250px;display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:-60px}
+.lnMid .lnAsk{font-size:44px;line-height:1.05;margin:0}
+.ldSlide .lnTax{font-weight:900}
+.ldSlide .lnTaxS{font-size:18px}
+.ldSlide .lnCol .pp{margin-top:-10px}
+.bk2Row{margin-top:14px !important}
+body.paper:not(.editing) #editBar{box-shadow:none !important}
 
 body.paper .tkNew .tkQ.pp{padding:12px 12px 10px}
 
@@ -3745,44 +3768,61 @@ body.paper .tkNew .tkQ.pp{padding:12px 12px 10px}
   <div class="kicker">Where your money sits</div>
   <h2 class="head">Every corporate dollar sits in one of <span class="gold">two buckets.</span></h2>
   <div class="bk2Row">
-    <div class="bk2C frag"><div class="bk2Tag r">Taxable</div><svg class="pbRed" viewBox="-200 -330 400 430" width="372" height="400" style="overflow:visible" aria-hidden="true">
-<defs><clipPath id="rb11c"><path d="M-116,-216 L116,-216 L91,-4 L-91,-4Z"/></clipPath>
-<linearGradient id="rb11f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0605A"/><stop offset="1" stop-color="#8E1A14"/></linearGradient>
-<linearGradient id="rb11m" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5E0F0B"/><stop offset=".35" stop-color="#C9362E"/><stop offset=".55" stop-color="#F08A80"/><stop offset="1" stop-color="#5E0F0B"/></linearGradient></defs>
-<path d="M-112,-236 C -112,-330 112,-330 112,-236" fill="none" stroke="url(#rb11m)" stroke-width="7" stroke-linecap="round"/>
-<path d="M-120,-220 L120,-220 L94,0 L-94,0Z" fill="rgba(255,120,110,.12)"/>
-<g clip-path="url(#rb11c)"><g class="pbRedFill"><rect x="-130" y="-150" width="260" height="160" fill="url(#rb11f)"/>
-<path class="pbWave" d="M-390,-150 q32,-9 65,0 t65,0 t65,0 t65,0 t65,0 t65,0 t65,0 t65,0 t65,0 t65,0 t65,0 t65,0 L390,-130 L-390,-130Z" fill="#FF9A92" opacity=".8"/></g></g>
-<path d="M-120,-220 L120,-220 L94,0 L-94,0Z" fill="none" stroke="url(#rb11m)" stroke-width="9" stroke-linejoin="round"/>
-<ellipse cx="0" cy="-220" rx="122" ry="14" fill="none" stroke="url(#rb11m)" stroke-width="8"/>
-<path d="M104,-96 l-14,10 l10,8 l-12,12" fill="none" stroke="#2B0A08" stroke-width="3.5" stroke-linejoin="round"/>
-<path d="M-60,-2 l8,-14 l6,10 l9,-12" fill="none" stroke="#2B0A08" stroke-width="3.5" stroke-linejoin="round"/>
-<path class="pbStream" d="M102,-80 C 128,-70 150,-30 156,40" fill="none" stroke="#D8322B" stroke-width="12" stroke-linecap="round"/>
-<path class="pbStream s2" d="M102,-80 C 128,-70 150,-30 156,40" fill="none" stroke="#FF8A80" stroke-width="4" stroke-linecap="round"/>
-<ellipse class="pbPuddle" cx="150" cy="64" rx="44" ry="10" fill="#B3261E" opacity=".85"/>
-<g class="pbDrips"><circle class="pbDrop" style="animation-delay:0.00s" cx="-50" cy="6" r="8" fill="#D8322B"/><circle class="pbDrop" style="animation-delay:0.42s" cx="10" cy="6" r="8" fill="#D8322B"/><circle class="pbDrop" style="animation-delay:0.84s" cx="-20" cy="6" r="8" fill="#D8322B"/><circle class="pbDrop" style="animation-delay:1.26s" cx="45" cy="6" r="8" fill="#D8322B"/><circle class="pbDrop" style="animation-delay:1.68s" cx="-70" cy="6" r="8" fill="#D8322B"/><circle class="pbDrop" style="animation-delay:2.10s" cx="25" cy="6" r="8" fill="#D8322B"/></g>
-<text class="pbLbl r" x="0" y="-72" text-anchor="middle">TAXABLE</text>
-<text class="pbSub r" x="0" y="-38" text-anchor="middle">TAXED ON THE WAY OUT</text>
-</svg><div class="pp tl bk2Cap"><b class="r">Taxable bucket</b><span>GICs, salary, dividends, investment income: <strong>taxed on the way out</strong>, up to about half.</span></div></div>
+    <div class="bk2C frag"><div class="bk2Tag r">Taxable</div><svg class="pbRed" viewBox="-170 -320 340 380" width="350" height="391" style="overflow:visible" aria-hidden="true">
+<defs><clipPath id="bk11c"><path d="M-119,-219 A119,18 0 0 1 119,-219 L91.5,-1 A91.5,12 0 0 1 -91.5,-1 Z"/></clipPath>
+<linearGradient id="bk11f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0605A"/><stop offset="1" stop-color="#7E140F"/></linearGradient>
+<linearGradient id="bk11m" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4A0B08"/><stop offset=".22" stop-color="#B3261E"/><stop offset=".42" stop-color="#F08A80"/><stop offset=".62" stop-color="#B3261E"/><stop offset="1" stop-color="#4A0B08"/></linearGradient>
+<linearGradient id="bk11g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(255,255,255,.10)"/><stop offset=".16" stop-color="rgba(255,255,255,.34)"/><stop offset=".3" stop-color="rgba(255,255,255,.06)"/><stop offset=".8" stop-color="rgba(0,0,0,.08)"/><stop offset="1" stop-color="rgba(0,0,0,.28)"/></linearGradient>
+</defs>
+
+<ellipse cx="0" cy="8" rx="120" ry="16" fill="rgba(0,0,0,.28)"/>
+<path d="M-121,-214 C -121,-320 121,-320 121,-214" fill="none" stroke="url(#bk11m)" stroke-width="7" stroke-linecap="round"/>
+<ellipse cx="0" cy="-220" rx="122" ry="20" fill="#2A0604"/>
+<g clip-path="url(#bk11c)"><g class="pbFill">
+<rect x="-130" y="-140" width="260" height="160" fill="url(#bk11f)"/>
+<ellipse cx="0" cy="-140" rx="111.8" ry="15" fill="#FF9C94"/>
+<ellipse class="pbShine" cx="-30" cy="-142" rx="55.9" ry="5" fill="rgba(255,255,255,.75)"/>
+</g></g>
+<path d="M-122,-220 L-94,0 A94,14 0 0 0 94,0 L122,-220 Z" fill="url(#bk11g)"/>
+<path d="M-122,-220 L-94,0 A94,14 0 0 0 94,0 L122,-220" fill="none" stroke="url(#bk11m)" stroke-width="5" stroke-linejoin="round"/>
+<path d="M-117.2,-182 A117.2,15 0 0 0 117.2,-182" fill="none" stroke="url(#bk11m)" stroke-width="6" stroke-linecap="round"/><path d="M-98.6,-36 A98.6,15 0 0 0 98.6,-36" fill="none" stroke="url(#bk11m)" stroke-width="6" stroke-linecap="round"/>
+<path d="M-122,-220 A122,20 0 0 1 122,-220" fill="none" stroke="#4A0B08" stroke-width="4" opacity=".8"/>
+<path d="M-122,-220 A122,20 0 0 0 122,-220" fill="none" stroke="url(#bk11m)" stroke-width="9" stroke-linecap="round"/>
+<circle cx="-121" cy="-212" r="7" fill="url(#bk11m)"/><circle cx="121" cy="-212" r="7" fill="url(#bk11m)"/>
+<rect x="-90" y="-140" width="180" height="78" rx="14" fill="#7E140F" stroke="#FFB3AB" stroke-width="3"/>
+<text class="pbLbl r" x="0" y="-102" text-anchor="middle" style="fill:#FFFFFF">TAXABLE</text>
+<text class="pbSub" x="0" y="-78" text-anchor="middle" style="fill:#FFFFFF">TAXED ON THE WAY OUT</text>
+<path d="M110,-104 l-9,8 l7,7 l-8,9" fill="none" stroke="#2B0A08" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="pbStream" d="M106,-88 C 128,-80 146,-40 150,40" fill="none" stroke="#D8322B" stroke-width="11" stroke-linecap="round"/>
+<path class="pbStream s2" d="M106,-88 C 128,-80 146,-40 150,40" fill="none" stroke="#FF9C94" stroke-width="3.5" stroke-linecap="round"/>
+<ellipse class="pbPuddle" cx="150" cy="50" rx="40" ry="9" fill="#B3261E" opacity=".9"/>
+<g class="pbDrips"><circle class="pbDrop" style="animation-delay:0.00s" cx="-44" cy="14" r="7" fill="#D8322B"/><circle class="pbDrop" style="animation-delay:0.42s" cx="12" cy="14" r="7" fill="#D8322B"/><circle class="pbDrop" style="animation-delay:0.84s" cx="-18" cy="14" r="7" fill="#D8322B"/><circle class="pbDrop" style="animation-delay:1.26s" cx="40" cy="14" r="7" fill="#D8322B"/><circle class="pbDrop" style="animation-delay:1.68s" cx="-62" cy="14" r="7" fill="#D8322B"/><circle class="pbDrop" style="animation-delay:2.10s" cx="26" cy="14" r="7" fill="#D8322B"/></g></svg><div class="pp tl bk2Cap"><b class="r">Taxable bucket</b><span>GICs, salary, dividends, investment income: <strong>taxed on the way out</strong>, up to about half.</span></div></div>
     <div class="bk2Vs frag">vs</div>
-    <div class="bk2C win frag"><div class="bk2Tag g">Tax-free</div><svg class="pbGold" viewBox="-170 -330 340 400" width="326" height="384" style="overflow:visible" aria-hidden="true">
-<defs><clipPath id="gb12c"><path d="M-116,-216 L116,-216 L91,-4 L-91,-4Z"/></clipPath>
-<linearGradient id="gb12f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFEDB0"/><stop offset=".3" stop-color="#F5CF5C"/><stop offset="1" stop-color="#B07A0B"/></linearGradient>
-<linearGradient id="gb12m" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E6A1E"/><stop offset=".25" stop-color="#E9C46A"/><stop offset=".5" stop-color="#FFF1C2"/><stop offset=".75" stop-color="#D9AE4A"/><stop offset="1" stop-color="#7A5A16"/></linearGradient>
-<radialGradient id="gb12h"><stop offset="0" stop-color="rgba(255,214,90,.75)"/><stop offset=".55" stop-color="rgba(255,200,70,.25)"/><stop offset="1" stop-color="rgba(255,200,70,0)"/></radialGradient></defs>
-<ellipse class="pbHalo" cx="0" cy="-110" rx="200" ry="190" fill="url(#gb12h)"/>
-<path d="M-112,-236 C -112,-330 112,-330 112,-236" fill="none" stroke="url(#gb12m)" stroke-width="7" stroke-linecap="round"/>
-<path d="M-120,-220 L120,-220 L94,0 L-94,0Z" fill="rgba(255,236,170,.16)"/>
-<g clip-path="url(#gb12c)"><g class="pbFill"><rect x="-130" y="-178" width="260" height="190" fill="url(#gb12f)"/>
-<path class="pbWave" d="M-390,-178 q32,-11 65,0 t65,0 t65,0 t65,0 t65,0 t65,0 t65,0 t65,0 t65,0 t65,0 t65,0 t65,0 L390,-160 L-390,-160Z" fill="#FFF3C9" opacity=".9"/>
-<circle class="pbSpark" style="animation-delay:0.00s" cx="-70" cy="-40" r="3.2" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:0.33s" cx="-50" cy="-77" r="3.2" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:0.66s" cx="-30" cy="-114" r="3.2" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:0.99s" cx="-10" cy="-151" r="3.2" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:1.32s" cx="10" cy="-188" r="3.2" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:1.65s" cx="30" cy="-75" r="3.2" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:1.98s" cx="50" cy="-112" r="3.2" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:2.31s" cx="70" cy="-149" r="3.2" fill="#FFF8DC"/></g></g>
-<path d="M-120,-220 L120,-220 L94,0 L-94,0Z" fill="none" stroke="url(#gb12m)" stroke-width="9" stroke-linejoin="round"/>
-<ellipse cx="0" cy="-220" rx="122" ry="14" fill="none" stroke="url(#gb12m)" stroke-width="8"/>
-<path d="M-110,-150 L-100,-30" stroke="rgba(255,255,255,.55)" stroke-width="7" stroke-linecap="round"/>
-<text class="pbLbl" x="0" y="-72" text-anchor="middle">CDA</text>
-<text class="pbSub" x="0" y="-36" text-anchor="middle">TAX-FREE</text>
-<g transform="translate(-55,0)"><g class="pbCoin" style="animation-delay:0.00s"><circle r="17" fill="#F2CC5A" stroke="#A87A12" stroke-width="3"/><circle r="10" fill="none" stroke="#C99A2A" stroke-width="2"/><text y="6" text-anchor="middle" style="font:900 16px Georgia;fill:#8A6510">$</text></g></g><g transform="translate(35,0)"><g class="pbCoin" style="animation-delay:0.55s"><circle r="17" fill="#F2CC5A" stroke="#A87A12" stroke-width="3"/><circle r="10" fill="none" stroke="#C99A2A" stroke-width="2"/><text y="6" text-anchor="middle" style="font:900 16px Georgia;fill:#8A6510">$</text></g></g><g transform="translate(-10,0)"><g class="pbCoin" style="animation-delay:1.10s"><circle r="17" fill="#F2CC5A" stroke="#A87A12" stroke-width="3"/><circle r="10" fill="none" stroke="#C99A2A" stroke-width="2"/><text y="6" text-anchor="middle" style="font:900 16px Georgia;fill:#8A6510">$</text></g></g><g transform="translate(60,0)"><g class="pbCoin" style="animation-delay:1.65s"><circle r="17" fill="#F2CC5A" stroke="#A87A12" stroke-width="3"/><circle r="10" fill="none" stroke="#C99A2A" stroke-width="2"/><text y="6" text-anchor="middle" style="font:900 16px Georgia;fill:#8A6510">$</text></g></g>
-</svg><div class="pp tr tB bk2Cap"><b class="g">Tax-free bucket</b><span>The Capital Dividend Account: <strong>every dollar comes out tax-free.</strong></span></div></div>
+    <div class="bk2C win frag"><div class="bk2Tag g">Tax-free</div><svg class="pbGold" viewBox="-170 -320 340 380" width="308" height="344" style="overflow:visible" aria-hidden="true">
+<defs><clipPath id="bk12c"><path d="M-119,-219 A119,18 0 0 1 119,-219 L91.5,-1 A91.5,12 0 0 1 -91.5,-1 Z"/></clipPath>
+<linearGradient id="bk12f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7A0"/><stop offset="1" stop-color="#C88E12"/></linearGradient>
+<linearGradient id="bk12m" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A5E10"/><stop offset=".22" stop-color="#E9C46A"/><stop offset=".42" stop-color="#FFF1C2"/><stop offset=".62" stop-color="#E9C46A"/><stop offset="1" stop-color="#8A5E10"/></linearGradient>
+<linearGradient id="bk12g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(255,255,255,.10)"/><stop offset=".16" stop-color="rgba(255,255,255,.34)"/><stop offset=".3" stop-color="rgba(255,255,255,.06)"/><stop offset=".8" stop-color="rgba(0,0,0,.08)"/><stop offset="1" stop-color="rgba(0,0,0,.28)"/></linearGradient>
+<radialGradient id="bk12h"><stop offset="0" stop-color="rgba(255,214,90,.7)"/><stop offset=".55" stop-color="rgba(255,200,70,.22)"/><stop offset="1" stop-color="rgba(255,200,70,0)"/></radialGradient></defs>
+<ellipse class="pbHalo" cx="0" cy="-120" rx="200" ry="190" fill="url(#bk12h)"/>
+<ellipse cx="0" cy="8" rx="120" ry="16" fill="rgba(0,0,0,.28)"/>
+<path d="M-121,-214 C -121,-320 121,-320 121,-214" fill="none" stroke="url(#bk12m)" stroke-width="7" stroke-linecap="round"/>
+<ellipse cx="0" cy="-220" rx="122" ry="20" fill="#5A3A06"/>
+<g clip-path="url(#bk12c)"><g class="pbFill">
+<rect x="-130" y="-176" width="260" height="196" fill="url(#bk12f)"/>
+<ellipse cx="0" cy="-176" rx="116.4" ry="15" fill="#FFF4CF"/>
+<ellipse class="pbShine" cx="-30" cy="-178" rx="58.2" ry="5" fill="rgba(255,255,255,.75)"/>
+<circle class="pbSpark" style="animation-delay:0.00s" cx="-60" cy="-146" r="3" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:0.33s" cx="-42" cy="-117" r="3" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:0.66s" cx="-24" cy="-88" r="3" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:0.99s" cx="-6" cy="-59" r="3" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:1.32s" cx="12" cy="-30" r="3" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:1.65s" cx="30" cy="-121" r="3" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:1.98s" cx="48" cy="-92" r="3" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:2.31s" cx="66" cy="-63" r="3" fill="#FFF8DC"/></g></g>
+<path d="M-122,-220 L-94,0 A94,14 0 0 0 94,0 L122,-220 Z" fill="url(#bk12g)"/>
+<path d="M-122,-220 L-94,0 A94,14 0 0 0 94,0 L122,-220" fill="none" stroke="url(#bk12m)" stroke-width="5" stroke-linejoin="round"/>
+<path d="M-117.2,-182 A117.2,15 0 0 0 117.2,-182" fill="none" stroke="url(#bk12m)" stroke-width="6" stroke-linecap="round"/><path d="M-98.6,-36 A98.6,15 0 0 0 98.6,-36" fill="none" stroke="url(#bk12m)" stroke-width="6" stroke-linecap="round"/>
+<path d="M-122,-220 A122,20 0 0 1 122,-220" fill="none" stroke="#8A5E10" stroke-width="4" opacity=".8"/>
+<path d="M-122,-220 A122,20 0 0 0 122,-220" fill="none" stroke="url(#bk12m)" stroke-width="9" stroke-linecap="round"/>
+<circle cx="-121" cy="-212" r="7" fill="url(#bk12m)"/><circle cx="121" cy="-212" r="7" fill="url(#bk12m)"/>
+<rect x="-90" y="-140" width="180" height="78" rx="14" fill="#FFF6DA" stroke="#B8860B" stroke-width="3"/>
+<text class="pbLbl" x="0" y="-102" text-anchor="middle" style="fill:#5A3A06">CDA</text>
+<text class="pbSub" x="0" y="-78" text-anchor="middle" style="fill:#5A3A06">TAX-FREE</text>
+<g transform="translate(-55,0)"><g class="pbCoin" style="animation-delay:0.00s"><circle r="17" fill="#F2CC5A" stroke="#A87A12" stroke-width="3"/><circle r="10" fill="none" stroke="#C99A2A" stroke-width="2"/><text y="6" text-anchor="middle" style="font:900 16px Georgia;fill:#8A6510">$</text></g></g><g transform="translate(35,0)"><g class="pbCoin" style="animation-delay:0.55s"><circle r="17" fill="#F2CC5A" stroke="#A87A12" stroke-width="3"/><circle r="10" fill="none" stroke="#C99A2A" stroke-width="2"/><text y="6" text-anchor="middle" style="font:900 16px Georgia;fill:#8A6510">$</text></g></g><g transform="translate(-10,0)"><g class="pbCoin" style="animation-delay:1.10s"><circle r="17" fill="#F2CC5A" stroke="#A87A12" stroke-width="3"/><circle r="10" fill="none" stroke="#C99A2A" stroke-width="2"/><text y="6" text-anchor="middle" style="font:900 16px Georgia;fill:#8A6510">$</text></g></g><g transform="translate(60,0)"><g class="pbCoin" style="animation-delay:1.65s"><circle r="17" fill="#F2CC5A" stroke="#A87A12" stroke-width="3"/><circle r="10" fill="none" stroke="#C99A2A" stroke-width="2"/><text y="6" text-anchor="middle" style="font:900 16px Georgia;fill:#8A6510">$</text></g></g></svg><div class="pp tr tB bk2Cap"><b class="g">Tax-free bucket</b><span>The Capital Dividend Account: <strong>every dollar comes out tax-free.</strong></span></div></div>
   </div>
   <div class="ppFoot">Illustrations are not guaranteed and dividends may change. Past performance does not guarantee future results. Review with a qualified advisor before acting. We do not offer tax or legal advice. Please consult with a tax and/or legal professional for further guidance on these matters.</div>
 </section>
@@ -3793,24 +3833,31 @@ body.paper .tkNew .tkQ.pp{padding:12px 12px 10px}
   <p class="sub">The <b>secret weapon</b> for Canadian business owners.</p>
   <div class="hub">
     <svg class="hubLines" viewBox="0 0 1240 440" aria-hidden="true"><path d="M392 70 C 450 70, 470 230, 500 230"/><path d="M392 210 C 450 210, 470 230, 500 230"/><path d="M392 350 C 450 350, 470 230, 500 230"/><path d="M848 70 C 790 70, 770 230, 740 230"/><path d="M848 210 C 790 210, 770 230, 740 230"/><path d="M848 350 C 790 350, 770 230, 740 230"/></svg>
-    <div class="hubBucket"><svg class="pbGold" viewBox="-170 -330 340 400" width="300" height="353" style="overflow:visible" aria-hidden="true">
-<defs><clipPath id="gb13c"><path d="M-116,-216 L116,-216 L91,-4 L-91,-4Z"/></clipPath>
-<linearGradient id="gb13f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFEDB0"/><stop offset=".3" stop-color="#F5CF5C"/><stop offset="1" stop-color="#B07A0B"/></linearGradient>
-<linearGradient id="gb13m" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E6A1E"/><stop offset=".25" stop-color="#E9C46A"/><stop offset=".5" stop-color="#FFF1C2"/><stop offset=".75" stop-color="#D9AE4A"/><stop offset="1" stop-color="#7A5A16"/></linearGradient>
-<radialGradient id="gb13h"><stop offset="0" stop-color="rgba(255,214,90,.75)"/><stop offset=".55" stop-color="rgba(255,200,70,.25)"/><stop offset="1" stop-color="rgba(255,200,70,0)"/></radialGradient></defs>
-<ellipse class="pbHalo" cx="0" cy="-110" rx="200" ry="190" fill="url(#gb13h)"/>
-<path d="M-112,-236 C -112,-330 112,-330 112,-236" fill="none" stroke="url(#gb13m)" stroke-width="7" stroke-linecap="round"/>
-<path d="M-120,-220 L120,-220 L94,0 L-94,0Z" fill="rgba(255,236,170,.16)"/>
-<g clip-path="url(#gb13c)"><g class="pbFill"><rect x="-130" y="-178" width="260" height="190" fill="url(#gb13f)"/>
-<path class="pbWave" d="M-390,-178 q32,-11 65,0 t65,0 t65,0 t65,0 t65,0 t65,0 t65,0 t65,0 t65,0 t65,0 t65,0 t65,0 L390,-160 L-390,-160Z" fill="#FFF3C9" opacity=".9"/>
-<circle class="pbSpark" style="animation-delay:0.00s" cx="-70" cy="-40" r="3.2" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:0.33s" cx="-50" cy="-77" r="3.2" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:0.66s" cx="-30" cy="-114" r="3.2" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:0.99s" cx="-10" cy="-151" r="3.2" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:1.32s" cx="10" cy="-188" r="3.2" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:1.65s" cx="30" cy="-75" r="3.2" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:1.98s" cx="50" cy="-112" r="3.2" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:2.31s" cx="70" cy="-149" r="3.2" fill="#FFF8DC"/></g></g>
-<path d="M-120,-220 L120,-220 L94,0 L-94,0Z" fill="none" stroke="url(#gb13m)" stroke-width="9" stroke-linejoin="round"/>
-<ellipse cx="0" cy="-220" rx="122" ry="14" fill="none" stroke="url(#gb13m)" stroke-width="8"/>
-<path d="M-110,-150 L-100,-30" stroke="rgba(255,255,255,.55)" stroke-width="7" stroke-linecap="round"/>
-<text class="pbLbl" x="0" y="-72" text-anchor="middle">CDA</text>
-<text class="pbSub" x="0" y="-36" text-anchor="middle">GROWS TAX-FREE</text>
-<g transform="translate(-55,0)"><g class="pbCoin" style="animation-delay:0.00s"><circle r="17" fill="#F2CC5A" stroke="#A87A12" stroke-width="3"/><circle r="10" fill="none" stroke="#C99A2A" stroke-width="2"/><text y="6" text-anchor="middle" style="font:900 16px Georgia;fill:#8A6510">$</text></g></g><g transform="translate(35,0)"><g class="pbCoin" style="animation-delay:0.55s"><circle r="17" fill="#F2CC5A" stroke="#A87A12" stroke-width="3"/><circle r="10" fill="none" stroke="#C99A2A" stroke-width="2"/><text y="6" text-anchor="middle" style="font:900 16px Georgia;fill:#8A6510">$</text></g></g><g transform="translate(-10,0)"><g class="pbCoin" style="animation-delay:1.10s"><circle r="17" fill="#F2CC5A" stroke="#A87A12" stroke-width="3"/><circle r="10" fill="none" stroke="#C99A2A" stroke-width="2"/><text y="6" text-anchor="middle" style="font:900 16px Georgia;fill:#8A6510">$</text></g></g><g transform="translate(60,0)"><g class="pbCoin" style="animation-delay:1.65s"><circle r="17" fill="#F2CC5A" stroke="#A87A12" stroke-width="3"/><circle r="10" fill="none" stroke="#C99A2A" stroke-width="2"/><text y="6" text-anchor="middle" style="font:900 16px Georgia;fill:#8A6510">$</text></g></g>
-</svg></div>
+    <div class="hubBucket"><svg class="pbGold" viewBox="-170 -320 340 380" width="300" height="335" style="overflow:visible" aria-hidden="true">
+<defs><clipPath id="bk13c"><path d="M-119,-219 A119,18 0 0 1 119,-219 L91.5,-1 A91.5,12 0 0 1 -91.5,-1 Z"/></clipPath>
+<linearGradient id="bk13f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7A0"/><stop offset="1" stop-color="#C88E12"/></linearGradient>
+<linearGradient id="bk13m" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A5E10"/><stop offset=".22" stop-color="#E9C46A"/><stop offset=".42" stop-color="#FFF1C2"/><stop offset=".62" stop-color="#E9C46A"/><stop offset="1" stop-color="#8A5E10"/></linearGradient>
+<linearGradient id="bk13g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(255,255,255,.10)"/><stop offset=".16" stop-color="rgba(255,255,255,.34)"/><stop offset=".3" stop-color="rgba(255,255,255,.06)"/><stop offset=".8" stop-color="rgba(0,0,0,.08)"/><stop offset="1" stop-color="rgba(0,0,0,.28)"/></linearGradient>
+<radialGradient id="bk13h"><stop offset="0" stop-color="rgba(255,214,90,.7)"/><stop offset=".55" stop-color="rgba(255,200,70,.22)"/><stop offset="1" stop-color="rgba(255,200,70,0)"/></radialGradient></defs>
+<ellipse class="pbHalo" cx="0" cy="-120" rx="200" ry="190" fill="url(#bk13h)"/>
+<ellipse cx="0" cy="8" rx="120" ry="16" fill="rgba(0,0,0,.28)"/>
+<path d="M-121,-214 C -121,-320 121,-320 121,-214" fill="none" stroke="url(#bk13m)" stroke-width="7" stroke-linecap="round"/>
+<ellipse cx="0" cy="-220" rx="122" ry="20" fill="#5A3A06"/>
+<g clip-path="url(#bk13c)"><g class="pbFill">
+<rect x="-130" y="-176" width="260" height="196" fill="url(#bk13f)"/>
+<ellipse cx="0" cy="-176" rx="116.4" ry="15" fill="#FFF4CF"/>
+<ellipse class="pbShine" cx="-30" cy="-178" rx="58.2" ry="5" fill="rgba(255,255,255,.75)"/>
+<circle class="pbSpark" style="animation-delay:0.00s" cx="-60" cy="-146" r="3" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:0.33s" cx="-42" cy="-117" r="3" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:0.66s" cx="-24" cy="-88" r="3" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:0.99s" cx="-6" cy="-59" r="3" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:1.32s" cx="12" cy="-30" r="3" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:1.65s" cx="30" cy="-121" r="3" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:1.98s" cx="48" cy="-92" r="3" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:2.31s" cx="66" cy="-63" r="3" fill="#FFF8DC"/></g></g>
+<path d="M-122,-220 L-94,0 A94,14 0 0 0 94,0 L122,-220 Z" fill="url(#bk13g)"/>
+<path d="M-122,-220 L-94,0 A94,14 0 0 0 94,0 L122,-220" fill="none" stroke="url(#bk13m)" stroke-width="5" stroke-linejoin="round"/>
+<path d="M-117.2,-182 A117.2,15 0 0 0 117.2,-182" fill="none" stroke="url(#bk13m)" stroke-width="6" stroke-linecap="round"/><path d="M-98.6,-36 A98.6,15 0 0 0 98.6,-36" fill="none" stroke="url(#bk13m)" stroke-width="6" stroke-linecap="round"/>
+<path d="M-122,-220 A122,20 0 0 1 122,-220" fill="none" stroke="#8A5E10" stroke-width="4" opacity=".8"/>
+<path d="M-122,-220 A122,20 0 0 0 122,-220" fill="none" stroke="url(#bk13m)" stroke-width="9" stroke-linecap="round"/>
+<circle cx="-121" cy="-212" r="7" fill="url(#bk13m)"/><circle cx="121" cy="-212" r="7" fill="url(#bk13m)"/>
+<rect x="-90" y="-140" width="180" height="78" rx="14" fill="#FFF6DA" stroke="#B8860B" stroke-width="3"/>
+<text class="pbLbl" x="0" y="-102" text-anchor="middle" style="fill:#5A3A06">CDA</text>
+<text class="pbSub" x="0" y="-78" text-anchor="middle" style="fill:#5A3A06">GROWS TAX-FREE</text>
+<g transform="translate(-55,0)"><g class="pbCoin" style="animation-delay:0.00s"><circle r="17" fill="#F2CC5A" stroke="#A87A12" stroke-width="3"/><circle r="10" fill="none" stroke="#C99A2A" stroke-width="2"/><text y="6" text-anchor="middle" style="font:900 16px Georgia;fill:#8A6510">$</text></g></g><g transform="translate(35,0)"><g class="pbCoin" style="animation-delay:0.55s"><circle r="17" fill="#F2CC5A" stroke="#A87A12" stroke-width="3"/><circle r="10" fill="none" stroke="#C99A2A" stroke-width="2"/><text y="6" text-anchor="middle" style="font:900 16px Georgia;fill:#8A6510">$</text></g></g><g transform="translate(-10,0)"><g class="pbCoin" style="animation-delay:1.10s"><circle r="17" fill="#F2CC5A" stroke="#A87A12" stroke-width="3"/><circle r="10" fill="none" stroke="#C99A2A" stroke-width="2"/><text y="6" text-anchor="middle" style="font:900 16px Georgia;fill:#8A6510">$</text></g></g><g transform="translate(60,0)"><g class="pbCoin" style="animation-delay:1.65s"><circle r="17" fill="#F2CC5A" stroke="#A87A12" stroke-width="3"/><circle r="10" fill="none" stroke="#C99A2A" stroke-width="2"/><text y="6" text-anchor="middle" style="font:900 16px Georgia;fill:#8A6510">$</text></g></g></svg></div>
     <div class="taxFreePop"><span>TAX-FREE</span></div>
     <div class="pp tC hubNote frag" style="left:0;top:20px;"><i>1</i><b>Notional account</b><span>A running tally the corporation keeps, not a bank account.</span></div><div class="pp tl hubNote frag" style="left:0;top:160px;"><i>2</i><b>Every private corporation</b><span>Available to any Canadian private corp.</span></div><div class="pp tC hubNote frag" style="left:0;top:300px;"><i>3</i><b>Must be grown on purpose</b><span>It only grows if you plan to fill it.</span></div><div class="pp tB hubNote frag" style="left:850px;top:20px;"><i>4</i><b>Tracks tax-free dollars</b><span>Records amounts the corporation received tax-free.</span></div><div class="pp tr hubNote frag" style="left:850px;top:160px;"><i>5</i><b>Paid as a capital dividend</b><span>Flows out as a special dividend.</span></div><div class="pp tB hubNote frag" style="left:850px;top:300px;"><i>6</i><b>Tax-free to you</b><span>Shareholders receive it with zero personal tax.</span></div>
   </div>
@@ -3835,24 +3882,31 @@ body.paper .tkNew .tkQ.pp{padding:12px 12px 10px}
     <div class="pp tS box" style="left:0;top:108px;width:340px;height:76px;"><b>Eligible capital</b><span>property gains</span></div>
     <div class="pp tS box" style="left:0;top:208px;width:340px;height:76px;"><b>Capital dividends</b><span>received</span></div>
     <div class="pp tB box" style="left:0;top:318px;width:340px;height:118px;"><span class="stamp g">&#9733; biggest input</span><b>Corporate-owned insurance</b><span>death benefit minus ACB flows to the CDA</span></div>
-    <div class="fillBucket"><svg class="pbGold pbRise" viewBox="-170 -330 340 400" width="290" height="341" style="overflow:visible" aria-hidden="true">
-<defs><clipPath id="gb14c"><path d="M-116,-216 L116,-216 L91,-4 L-91,-4Z"/></clipPath>
-<linearGradient id="gb14f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFEDB0"/><stop offset=".3" stop-color="#F5CF5C"/><stop offset="1" stop-color="#B07A0B"/></linearGradient>
-<linearGradient id="gb14m" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E6A1E"/><stop offset=".25" stop-color="#E9C46A"/><stop offset=".5" stop-color="#FFF1C2"/><stop offset=".75" stop-color="#D9AE4A"/><stop offset="1" stop-color="#7A5A16"/></linearGradient>
-<radialGradient id="gb14h"><stop offset="0" stop-color="rgba(255,214,90,.75)"/><stop offset=".55" stop-color="rgba(255,200,70,.25)"/><stop offset="1" stop-color="rgba(255,200,70,0)"/></radialGradient></defs>
-<ellipse class="pbHalo" cx="0" cy="-110" rx="200" ry="190" fill="url(#gb14h)"/>
-<path d="M-112,-236 C -112,-330 112,-330 112,-236" fill="none" stroke="url(#gb14m)" stroke-width="7" stroke-linecap="round"/>
-<path d="M-120,-220 L120,-220 L94,0 L-94,0Z" fill="rgba(255,236,170,.16)"/>
-<g clip-path="url(#gb14c)"><g class="pbFill"><rect x="-130" y="-178" width="260" height="190" fill="url(#gb14f)"/>
-<path class="pbWave" d="M-390,-178 q32,-11 65,0 t65,0 t65,0 t65,0 t65,0 t65,0 t65,0 t65,0 t65,0 t65,0 t65,0 t65,0 L390,-160 L-390,-160Z" fill="#FFF3C9" opacity=".9"/>
-<circle class="pbSpark" style="animation-delay:0.00s" cx="-70" cy="-40" r="3.2" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:0.33s" cx="-50" cy="-77" r="3.2" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:0.66s" cx="-30" cy="-114" r="3.2" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:0.99s" cx="-10" cy="-151" r="3.2" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:1.32s" cx="10" cy="-188" r="3.2" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:1.65s" cx="30" cy="-75" r="3.2" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:1.98s" cx="50" cy="-112" r="3.2" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:2.31s" cx="70" cy="-149" r="3.2" fill="#FFF8DC"/></g></g>
-<path d="M-120,-220 L120,-220 L94,0 L-94,0Z" fill="none" stroke="url(#gb14m)" stroke-width="9" stroke-linejoin="round"/>
-<ellipse cx="0" cy="-220" rx="122" ry="14" fill="none" stroke="url(#gb14m)" stroke-width="8"/>
-<path d="M-110,-150 L-100,-30" stroke="rgba(255,255,255,.55)" stroke-width="7" stroke-linecap="round"/>
-<text class="pbLbl" x="0" y="-72" text-anchor="middle">CDA</text>
-<text class="pbSub" x="0" y="-36" text-anchor="middle">GROWS TAX-FREE</text>
-<g transform="translate(-55,0)"><g class="pbCoin" style="animation-delay:0.00s"><circle r="17" fill="#F2CC5A" stroke="#A87A12" stroke-width="3"/><circle r="10" fill="none" stroke="#C99A2A" stroke-width="2"/><text y="6" text-anchor="middle" style="font:900 16px Georgia;fill:#8A6510">$</text></g></g><g transform="translate(35,0)"><g class="pbCoin" style="animation-delay:0.55s"><circle r="17" fill="#F2CC5A" stroke="#A87A12" stroke-width="3"/><circle r="10" fill="none" stroke="#C99A2A" stroke-width="2"/><text y="6" text-anchor="middle" style="font:900 16px Georgia;fill:#8A6510">$</text></g></g><g transform="translate(-10,0)"><g class="pbCoin" style="animation-delay:1.10s"><circle r="17" fill="#F2CC5A" stroke="#A87A12" stroke-width="3"/><circle r="10" fill="none" stroke="#C99A2A" stroke-width="2"/><text y="6" text-anchor="middle" style="font:900 16px Georgia;fill:#8A6510">$</text></g></g><g transform="translate(60,0)"><g class="pbCoin" style="animation-delay:1.65s"><circle r="17" fill="#F2CC5A" stroke="#A87A12" stroke-width="3"/><circle r="10" fill="none" stroke="#C99A2A" stroke-width="2"/><text y="6" text-anchor="middle" style="font:900 16px Georgia;fill:#8A6510">$</text></g></g>
-</svg></div>
+    <div class="fillBucket"><svg class="pbGold pbRise" viewBox="-170 -320 340 380" width="290" height="324" style="overflow:visible" aria-hidden="true">
+<defs><clipPath id="bk14c"><path d="M-119,-219 A119,18 0 0 1 119,-219 L91.5,-1 A91.5,12 0 0 1 -91.5,-1 Z"/></clipPath>
+<linearGradient id="bk14f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7A0"/><stop offset="1" stop-color="#C88E12"/></linearGradient>
+<linearGradient id="bk14m" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A5E10"/><stop offset=".22" stop-color="#E9C46A"/><stop offset=".42" stop-color="#FFF1C2"/><stop offset=".62" stop-color="#E9C46A"/><stop offset="1" stop-color="#8A5E10"/></linearGradient>
+<linearGradient id="bk14g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(255,255,255,.10)"/><stop offset=".16" stop-color="rgba(255,255,255,.34)"/><stop offset=".3" stop-color="rgba(255,255,255,.06)"/><stop offset=".8" stop-color="rgba(0,0,0,.08)"/><stop offset="1" stop-color="rgba(0,0,0,.28)"/></linearGradient>
+<radialGradient id="bk14h"><stop offset="0" stop-color="rgba(255,214,90,.7)"/><stop offset=".55" stop-color="rgba(255,200,70,.22)"/><stop offset="1" stop-color="rgba(255,200,70,0)"/></radialGradient></defs>
+<ellipse class="pbHalo" cx="0" cy="-120" rx="200" ry="190" fill="url(#bk14h)"/>
+<ellipse cx="0" cy="8" rx="120" ry="16" fill="rgba(0,0,0,.28)"/>
+<path d="M-121,-214 C -121,-320 121,-320 121,-214" fill="none" stroke="url(#bk14m)" stroke-width="7" stroke-linecap="round"/>
+<ellipse cx="0" cy="-220" rx="122" ry="20" fill="#5A3A06"/>
+<g clip-path="url(#bk14c)"><g class="pbFill">
+<rect x="-130" y="-176" width="260" height="196" fill="url(#bk14f)"/>
+<ellipse cx="0" cy="-176" rx="116.4" ry="15" fill="#FFF4CF"/>
+<ellipse class="pbShine" cx="-30" cy="-178" rx="58.2" ry="5" fill="rgba(255,255,255,.75)"/>
+<circle class="pbSpark" style="animation-delay:0.00s" cx="-60" cy="-146" r="3" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:0.33s" cx="-42" cy="-117" r="3" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:0.66s" cx="-24" cy="-88" r="3" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:0.99s" cx="-6" cy="-59" r="3" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:1.32s" cx="12" cy="-30" r="3" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:1.65s" cx="30" cy="-121" r="3" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:1.98s" cx="48" cy="-92" r="3" fill="#FFF8DC"/><circle class="pbSpark" style="animation-delay:2.31s" cx="66" cy="-63" r="3" fill="#FFF8DC"/></g></g>
+<path d="M-122,-220 L-94,0 A94,14 0 0 0 94,0 L122,-220 Z" fill="url(#bk14g)"/>
+<path d="M-122,-220 L-94,0 A94,14 0 0 0 94,0 L122,-220" fill="none" stroke="url(#bk14m)" stroke-width="5" stroke-linejoin="round"/>
+<path d="M-117.2,-182 A117.2,15 0 0 0 117.2,-182" fill="none" stroke="url(#bk14m)" stroke-width="6" stroke-linecap="round"/><path d="M-98.6,-36 A98.6,15 0 0 0 98.6,-36" fill="none" stroke="url(#bk14m)" stroke-width="6" stroke-linecap="round"/>
+<path d="M-122,-220 A122,20 0 0 1 122,-220" fill="none" stroke="#8A5E10" stroke-width="4" opacity=".8"/>
+<path d="M-122,-220 A122,20 0 0 0 122,-220" fill="none" stroke="url(#bk14m)" stroke-width="9" stroke-linecap="round"/>
+<circle cx="-121" cy="-212" r="7" fill="url(#bk14m)"/><circle cx="121" cy="-212" r="7" fill="url(#bk14m)"/>
+<rect x="-90" y="-140" width="180" height="78" rx="14" fill="#FFF6DA" stroke="#B8860B" stroke-width="3"/>
+<text class="pbLbl" x="0" y="-102" text-anchor="middle" style="fill:#5A3A06">CDA</text>
+<text class="pbSub" x="0" y="-78" text-anchor="middle" style="fill:#5A3A06">GROWS TAX-FREE</text>
+<g transform="translate(-55,0)"><g class="pbCoin" style="animation-delay:0.00s"><circle r="17" fill="#F2CC5A" stroke="#A87A12" stroke-width="3"/><circle r="10" fill="none" stroke="#C99A2A" stroke-width="2"/><text y="6" text-anchor="middle" style="font:900 16px Georgia;fill:#8A6510">$</text></g></g><g transform="translate(35,0)"><g class="pbCoin" style="animation-delay:0.55s"><circle r="17" fill="#F2CC5A" stroke="#A87A12" stroke-width="3"/><circle r="10" fill="none" stroke="#C99A2A" stroke-width="2"/><text y="6" text-anchor="middle" style="font:900 16px Georgia;fill:#8A6510">$</text></g></g><g transform="translate(-10,0)"><g class="pbCoin" style="animation-delay:1.10s"><circle r="17" fill="#F2CC5A" stroke="#A87A12" stroke-width="3"/><circle r="10" fill="none" stroke="#C99A2A" stroke-width="2"/><text y="6" text-anchor="middle" style="font:900 16px Georgia;fill:#8A6510">$</text></g></g><g transform="translate(60,0)"><g class="pbCoin" style="animation-delay:1.65s"><circle r="17" fill="#F2CC5A" stroke="#A87A12" stroke-width="3"/><circle r="10" fill="none" stroke="#C99A2A" stroke-width="2"/><text y="6" text-anchor="middle" style="font:900 16px Georgia;fill:#8A6510">$</text></g></g></svg></div>
     <div class="pp tr box frag" style="left:870px;top:140px;width:350px;height:170px;"><b class="g" style="font-size:34px;">Tax-free</b><span style="font-size:18px;">capital dividends to you,<br>and to your family at the estate</span></div>
   </div>
   <p class="ppHandBg" style="margin-top:6px;">Four inputs. One tax-free bucket that only gets fuller.</p>
@@ -4254,9 +4308,9 @@ body.paper .tkNew .tkQ.pp{padding:12px 12px 10px}
 
 <section class="slide ppS ldSlide">
   <div class="kicker">Using your corporate dollar</div>
-  <h2 class="head">Why Are We Using the <span class="gold">Corporate Dollar?</span></h2>
+  <h2 class="head" style="margin-bottom:0 !important;">Why Are We Using the <span class="gold">Corporate Dollar?</span></h2>
   <div class="lnRow">
-    <div class="lnCol frag"><svg class="loonie per" viewBox="-200 -200 400 400" width="280" height="280" style="overflow:visible" aria-hidden="true">
+    <div class="lnCol frag"><svg class="loonie per" viewBox="-168 -168 340 340" width="430" height="430" style="overflow:visible" aria-hidden="true">
 <defs><clipPath id="ln15c"><polygon points="0.0,-150.0 81.1,-126.2 136.4,-62.3 148.5,21.3 113.4,98.2 42.3,143.9 -42.3,143.9 -113.4,98.2 -148.5,21.3 -136.4,-62.3 -81.1,-126.2"/></clipPath>
 <radialGradient id="ln15g" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#FFE9A6"/><stop offset=".45" stop-color="#E8B93E"/><stop offset="1" stop-color="#9A6B12"/></radialGradient></defs>
 <g class="ldCoin">
@@ -4267,10 +4321,10 @@ body.paper .tkNew .tkQ.pp{padding:12px 12px 10px}
 </g>
 <g class="ldHole"><g clip-path="url(#ln15c)"><path d="M0,0 L0.0,-180.0 A180,180 0 0 1 0.0,180.0 Z" fill="#2A0A08" opacity=".93" stroke="#FFD6CF" stroke-width="3" stroke-dasharray="7 6"/></g>
 <text x="90.0" y="12.0" text-anchor="middle" class="lnTax" style="font-size:40px">&minus;50&cent;</text>
-<text x="90.0" y="34.0" text-anchor="middle" class="lnTaxS">TAX</text></g>
+<text x="90.0" y="40.0" text-anchor="middle" class="lnTaxS">TAX</text></g>
 </svg><div class="pp tl lnCap"><small>Personal dollar</small><b><span class="lnNum r">50&cent;</span> left</b><span>after personal tax</span></div></div>
-    <div class="lnVs frag">vs</div>
-    <div class="lnCol frag"><svg class="loonie corp" viewBox="-200 -200 400 400" width="280" height="280" style="overflow:visible" aria-hidden="true">
+    <div class="lnMid"><div class="lnVs frag">vs</div><p class="lnAsk frag">So which dollar would <b>you</b> use?</p></div>
+    <div class="lnCol frag"><svg class="loonie corp" viewBox="-168 -168 340 340" width="430" height="430" style="overflow:visible" aria-hidden="true">
 <defs><clipPath id="ln16c"><polygon points="0.0,-150.0 81.1,-126.2 136.4,-62.3 148.5,21.3 113.4,98.2 42.3,143.9 -42.3,143.9 -113.4,98.2 -148.5,21.3 -136.4,-62.3 -81.1,-126.2"/></clipPath>
 <radialGradient id="ln16g" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#FFE9A6"/><stop offset=".45" stop-color="#E8B93E"/><stop offset="1" stop-color="#9A6B12"/></radialGradient></defs>
 <g class="ldCoin">
@@ -4281,10 +4335,9 @@ body.paper .tkNew .tkQ.pp{padding:12px 12px 10px}
 </g>
 <g class="ldHole"><g clip-path="url(#ln16c)"><path d="M0,0 L0.0,-180.0 A180,180 0 0 1 123.2,-131.2 Z" fill="#2A0A08" opacity=".93" stroke="#FFD6CF" stroke-width="3" stroke-dasharray="7 6"/></g>
 <text x="38.7" y="-89.8" text-anchor="middle" class="lnTax" style="font-size:26px">&minus;12&cent;</text>
-<text x="38.7" y="-67.8" text-anchor="middle" class="lnTaxS">TAX</text></g>
+<text x="38.7" y="-61.8" text-anchor="middle" class="lnTaxS">TAX</text></g>
 </svg><div class="pp tr tB lnCap"><small>Corporate dollar</small><b><span class="lnNum g">88&cent;</span> left</b><span>after corporate tax</span></div></div>
   </div>
-  <p class="lnAsk frag">So which dollar would <b>you</b> use?</p>
   <div class="ppFoot">Approximate BC rates: small business corporate tax about 11%, top personal rate about 53.5%. Rounded for illustration. Not tax advice; confirm with your accountant. Illustrations are not guaranteed and dividends may change. Past performance does not guarantee future results. Review with a qualified advisor before acting. We do not offer tax or legal advice. Please consult with a tax and/or legal professional for further guidance on these matters.</div>
 </section>
 
@@ -5053,8 +5106,9 @@ const _s=show;show=function(n){_s(n);const s=slides[i];s.querySelectorAll('.lnAm
   var busy=false;
   function upd(){ if(busy)return; busy=true;
     document.querySelectorAll('.slide.spot').forEach(function(s){
-      var f=[].slice.call(s.querySelectorAll('.frag')), on=f.filter(function(x){return x.classList.contains('on');}), last=on[on.length-1];
+      var f=[].slice.call(s.querySelectorAll('.frag')), on=f.filter(function(x){return x.classList.contains('on');}), all=f.length>0&&on.length===f.length, last=all?null:on[on.length-1];
       f.forEach(function(x){x.classList.toggle('cur', x===last);});
+      s.classList.toggle('spotAll', all);
     }); busy=false; }
   var d=document.getElementById('deck')||document.body;
   new MutationObserver(upd).observe(d,{subtree:true,attributes:true,attributeFilter:['class']});
