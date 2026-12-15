@@ -3881,6 +3881,13 @@ body.paper.lightMode .thCard .thBig{background:linear-gradient(180deg,#FFF1B8,#E
 .tkLogo.wfgL img{max-height:58px !important}
 .disLines{gap:14px}.disLines p{font-size:31px}
 
+/* ===== round 7: hide corner controls until the pointer is near; no holly ===== */
+.xm-holly{display:none !important}
+#settingsBtn,#tocBtn{transition:opacity .35s ease !important}
+body:not(.nearSet) #settingsBtn{opacity:0 !important}
+body:not(.nearToc) #tocBtn{opacity:0 !important}
+body.nearSet #settingsBtn,body.nearToc #tocBtn{opacity:1 !important}
+
 body.paper .tkNew .tkQ.pp{padding:12px 12px 10px}
 
 </style>
@@ -5484,6 +5491,23 @@ const _s=show;show=function(n){_s(n);const s=slides[i];s.querySelectorAll('.lnAm
   new MutationObserver(pz).observe(d,{subtree:true,attributes:true,attributeFilter:['class']});pz();
   const hb=()=>document.querySelectorAll('.hub').forEach(h=>{for(let n=1;n<=6;n++){const e=h.querySelector('.hn'+n);h.classList.toggle('on'+n,!!(e&&e.classList.contains('on')))}});
   new MutationObserver(hb).observe(d,{subtree:true,attributes:true,attributeFilter:['class']});hb();
+  upd();
+})();
+/* ===== Corner controls appear only when the pointer is near (or a panel is open / keyboard focus) ===== */
+(function(){
+  var R=150, B=document.body;
+  function shown(id){var e=document.getElementById(id);if(!e)return false;var c=getComputedStyle(e);return c.display!=='none'&&c.visibility!=='hidden'&&parseFloat(c.opacity)>0.05&&e.getBoundingClientRect().height>0;}
+  function near(id,x,y){var e=document.getElementById(id);if(!e)return false;var r=e.getBoundingClientRect();var dx=Math.max(r.left-x,0,x-r.right),dy=Math.max(r.top-y,0,y-r.bottom);return dx*dx+dy*dy<R*R;}
+  var lx=-999,ly=-999;
+  function upd(){
+    var s=document.getElementById('settingsBtn');
+    B.classList.toggle('nearSet', near('settingsBtn',lx,ly)||shown('settingsMenu')||(s&&s.classList.contains('open'))||document.activeElement===s);
+    B.classList.toggle('nearToc', near('tocBtn',lx,ly)||shown('tocList')||document.activeElement===document.getElementById('tocBtn'));
+  }
+  addEventListener('mousemove',function(e){lx=e.clientX;ly=e.clientY;upd();},{passive:true});
+  addEventListener('mouseleave',function(){lx=ly=-999;upd();});
+  addEventListener('click',function(){setTimeout(upd,50);},true);
+  addEventListener('keyup',function(){setTimeout(upd,50);});
   upd();
 })();
 </script>
