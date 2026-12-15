@@ -3799,6 +3799,85 @@ body.paper.lightMode .sgBen.key b{color:#FFF1B8}
 .irpRight{width:630px !important}
 .irpPath{width:630px !important}
 
+/* ===== round 6 ===== */
+/* ground rules as plain lines */
+.disLines{margin-top:26px;display:flex;flex-direction:column;gap:18px;align-items:center}
+.disLines p{font:500 34px/1.25 'Playfair Display',Georgia,serif;color:var(--bgInk);text-align:center}
+.disLines b{font-weight:800;color:#FFE08A}
+.disLines b.r{color:#FF9C8A}
+body.paper.lightMode .disLines b{color:#9E1B26}
+body.paper.lightMode .disLines b.r{color:#B3261E}
+.disRule{width:220px;height:2px;margin:30px auto 22px;background:linear-gradient(90deg,transparent,#E9C46A,transparent)}
+.disNote{font:700 38px/1.2 'Caveat',cursive;color:var(--bgHand);text-align:center}
+.disNote b{color:#FFE08A;text-shadow:0 0 12px rgba(255,214,110,.6)}
+body.paper.lightMode .disNote b{color:#B3261E;text-shadow:none}
+.disLines p.frag,.disNote.frag{transform:translateY(16px);opacity:0}
+.disLines p.frag.on,.disNote.frag.on{transform:none;opacity:1;transition:transform .5s,opacity .4s}
+/* seg funds: hidden until each pops, one by one */
+.sgBen:not(.key){opacity:1}
+.sgBen.frag:not(.on){opacity:0 !important;transform:scale(.6)}
+.sgBen.frag.on:not(.key){opacity:.85}
+/* team banner as a torn green note */
+.jnBanner{--p1:#1E6E45;--p2:#0F4329;--pk:#FFF4E2;--pkS:#D8F2E2;background:none !important;border:0 !important;border-radius:0 !important;
+  padding:18px 40px !important;box-shadow:none !important;width:1100px}
+body.paper.lightMode .jnBanner{--p1:#1E6E45;--p2:#0F4329;--pk:#FFF4E2;--pkS:#D8F2E2}
+.jnBanner.frag.on{animation:none}
+.jnBanner.on::before{animation:ciGlow 2.6s ease-in-out .8s infinite}
+.jnBanner{width:1220px;padding:14px 30px !important;white-space:nowrap}
+.jnBanner b{font-size:27px}
+.jnBanner span{font-size:20px}
+/* ===== thank-you variants ===== */
+.wfgTile{display:inline-flex;background:#fff;border-radius:14px;padding:8px;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.wfgTile img{display:block;width:92px;height:92px}
+.wfgTile.sm img{width:72px;height:72px}
+.tkW{margin:0 auto 6px}
+.thx{justify-content:center}
+.thBig{font:800 96px/1 'Playfair Display',Georgia,serif !important;margin:10px 0 4px;text-align:center;
+  background:linear-gradient(180deg,#FFF1B8,#E9B949 60%,#B8862B);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.12em;margin-bottom:-.06em;
+  filter:drop-shadow(0 0 18px rgba(255,214,110,.45))}
+.thBig span{font-style:italic}
+body.paper.lightMode .thBig{background:linear-gradient(180deg,#C8323C,#8C1820);-webkit-background-clip:text;background-clip:text;filter:none}
+.thSub{font:700 30px/1.2 'Caveat',cursive;color:var(--bgHand);text-align:center}
+.thSub b{color:#FFE08A}
+body.paper.lightMode .thSub b{color:#B3261E}
+.thStrip{transform:scale(.62);transform-origin:50% 50%;margin:-10px 0 -14px !important}
+.thx .qr{background:#fff;padding:6px;border-radius:8px}
+.thx .qr svg{display:block;width:100%;height:auto}
+/* A */
+.thxA .wfgTile{margin:0 auto}
+.thRibbon{width:1200px;height:5px;margin:16px auto 0;border-radius:3px;background:linear-gradient(90deg,transparent,#E9B949 10%,#FFE9A0 50%,#E9B949 90%,transparent);box-shadow:0 0 12px rgba(255,214,110,.6)}
+.thTags{display:flex;gap:26px;justify-content:center;margin-top:-2px}
+.thTag{display:flex;flex-direction:column;align-items:center;rotate:var(--r);transform-origin:50% 0}
+.thStr{display:block;width:2px;height:26px;background:#E9B949}
+.thTagIn{width:170px;padding:12px 12px 10px;text-align:center}
+.thTagIn .qr{width:132px;margin:0 auto 6px}
+.thTagIn b,.thQ b,.thC b{display:block;font:800 17px/1.15 'Playfair Display',Georgia,serif;color:var(--pk)}
+.thTagIn span,.thQ span,.thC span{display:block;font:700 15px 'Inter',sans-serif;color:var(--pkS)}
+/* B */
+.thCols{display:flex;gap:50px;align-items:center;justify-content:center;width:1300px}
+.thL{width:440px;text-align:center}
+.thL .thBig{font-size:92px !important}
+.thCta{font:600 22px/1.35 'Inter',sans-serif;color:var(--bgInk);margin-top:16px}
+.thCta b{color:#FFE08A}
+body.paper.lightMode .thCta b{color:#B3261E}
+.thGrid{display:grid;grid-template-columns:repeat(3,200px);gap:18px 22px}
+.thQ{padding:12px;text-align:center}
+.thQ .qr{width:150px;margin:0 auto 6px}
+/* C */
+.thCard{width:1240px;padding:22px 40px 26px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.thCard .thBig{font-size:72px !important;background:linear-gradient(180deg,#8C1820,#5E1414);-webkit-background-clip:text;background-clip:text;filter:none}
+body.paper.lightMode .thCard .thBig{background:linear-gradient(180deg,#FFF1B8,#E9B949);-webkit-background-clip:text;background-clip:text}
+.thCard .thSub{color:var(--pkS)}
+.thCard .thSub b{color:var(--pkR)}
+.thRow{display:flex;gap:18px;margin-top:14px}
+.thC{width:178px;text-align:center}
+.thC .qr{width:150px;margin:0 auto 6px;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.tkW{margin:0 auto 0 !important;padding:5px}
+.tkW img{width:56px;height:56px}
+.tkNew:has(.tkW) h1.title{font-size:84px !important}
+.tkNew:has(.tkW) .tkQRs{transform:scale(.9);transform-origin:50% 0;margin-bottom:-30px}
+.thCard .thSub b{color:var(--pkA) !important}
+
 body.paper .tkNew .tkQ.pp{padding:12px 12px 10px}
 
 </style>
@@ -3924,8 +4003,13 @@ body.paper .tkNew .tkQ.pp{padding:12px 12px 10px}
 <section class="slide ppS disSlide">
   <div class="kicker">Before we begin</div>
   <h2 class="head">A Few Ground Rules</h2>
-  <div class="ppRow" style="gap:34px;margin-top:14px;"><div class="pp tl disCard frag"><div class="disIco"><svg class="ico" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12 C18 10 26 11 32 16 C38 11 46 10 54 12 V52 C46 50 38 51 32 56 C26 51 18 50 10 52 Z"/><path d="M32 16 V56"/></svg></div><h3>Educational purposes only</h3><p>General information, not personal tax, legal or investment advice.</p></div><div class="pp tB disCard frag"><div class="disIco"><svg class="ico" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="28" width="36" height="26" rx="4"/><path d="M22 28 V20 C22 13 27 9 32 9 C37 9 42 13 42 20 V28"/><circle cx="32" cy="40" r="3"/><path d="M32 43 V47"/></svg></div><h3>Internal use only</h3><p>Please do not share or distribute these materials.</p></div><div class="pp tr tC disCard frag"><div class="disIco no"><svg class="ico" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 22 H18 L23 15 H41 L46 22 H56 V50 H8 Z"/><circle cx="32" cy="35" r="9"/><path d="M6 6 L58 58" stroke-width="5"/></svg></div><h3>No photography or recording</h3><p>Please keep phones away during the presentation.</p></div></div>
-  <div class="disAsk frag"><svg class="ico" viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14 H54 V42 H30 L18 52 V42 H10 Z"/><path d="M27 23 C27 18 37 18 37 24 C37 29 32 28 32 33"/><circle cx="32" cy="37.5" r="1.2"/></svg><span><b>Questions are welcome.</b> Ask us anytime, or bring them to your one-on-one.</span></div>
+  <div class="disLines">
+    <p class="frag">This presentation is for <b>educational purposes only</b>.</p>
+    <p class="frag">It is for <b>internal use only</b>. Please do not share or distribute it.</p>
+    <p class="frag"><b class="r">No photography or recording</b> is allowed.</p>
+  </div>
+  <div class="disRule"></div>
+  <p class="disNote frag">Grab a pen: we encourage you to <b>take notes</b>.<br>There will be time for <b>questions at the end</b>.</p>
   <div class="ppFoot">Illustrations are not guaranteed and dividends may change. Past performance does not guarantee future results. Review with a qualified advisor before acting. We do not offer tax or legal advice. Please consult with a tax and/or legal professional for further guidance on these matters.</div>
 </section>
 
@@ -4707,7 +4791,7 @@ body.paper .tkNew .tkQ.pp{padding:12px 12px 10px}
       <p class="ppXs" style="text-align:right;margin-top:4px;">*annual trail income, illustrative</p>
     </div>
   </div>
-  <div class="jnBanner frag"><b>There is a massive need.</b> <span>A licence can help <em>you and your own family</em>, right now and for the future.</span></div>
+  <div class="pp tB jnBanner frag"><b>There is a massive need.</b> <span>A licence can help <em>you and your own family</em>, right now and for the future.</span></div>
   
   <div class="ppFoot">Sources: CPA Canada (2023), reported by CBC; TD Asset Management / Statistics Canada Survey of Financial Security (2023); Brit Wealth. *Illustrative only: assumes a 1.0% annual trailing commission on assets under management. Actual compensation varies by product, fund series, carrier and dealer, depends on assets remaining invested, and is not guaranteed. Not a guarantee of earnings; results depend on individual effort. Licensing required. Illustrations are not guaranteed and dividends may change. Past performance does not guarantee future results. Review with a qualified advisor before acting. We do not offer tax or legal advice. Please consult with a tax and/or legal professional for further guidance on these matters.</div>
 </section>
